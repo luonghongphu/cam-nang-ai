@@ -1,0 +1,359 @@
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Cẩm nang Claude & AI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.2/marked.min.js"></script>
+<style>
+  /* Layout: slim sticky bar with 4 tabs; below, sticky TOC sidebar + reading column.
+     Palette: cool near-white paper + indigo accent + teal second; grey biased to indigo. */
+  :root{
+    --bg:#f6f7fb; --surface:#ffffff; --surface-2:#f0f2f8; --fg:#1b1f29; --muted:#5a6475;
+    --line:#e2e6ef; --accent:#4f46e5; --accent-soft:#e7e7fb; --accent-2:#0d9488;
+    --chip:#eef1f8; --code-bg:#f2f4f9; --mark:#fde68a; --shadow:0 1px 3px rgba(20,25,40,.06);
+    --maxw:760px;
+  }
+  @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+    --bg:#0d1016; --surface:#141922; --surface-2:#1a2130; --fg:#e6eaf2; --muted:#9aa5b6;
+    --line:#242c3a; --accent:#8b93f8; --accent-soft:#232a44; --accent-2:#2dd4bf;
+    --chip:#1a2130; --code-bg:#11151d; --mark:#7c6a1e; --shadow:0 1px 3px rgba(0,0,0,.3);
+    color-scheme:dark;
+  }}
+  :root[data-theme="dark"]{
+    --bg:#0d1016; --surface:#141922; --surface-2:#1a2130; --fg:#e6eaf2; --muted:#9aa5b6;
+    --line:#242c3a; --accent:#8b93f8; --accent-soft:#232a44; --accent-2:#2dd4bf;
+    --chip:#1a2130; --code-bg:#11151d; --mark:#7c6a1e; --shadow:0 1px 3px rgba(0,0,0,.3);
+    color-scheme:dark;
+  }
+  *{box-sizing:border-box}
+  body{background:var(--bg);color:var(--fg);margin:0;
+    font-family:Inter,-apple-system,"Segoe UI",system-ui,sans-serif;font-size:16px;line-height:1.65;
+    -webkit-font-smoothing:antialiased;}
+  body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);
+    background:var(--surface);z-index:30}
+  a{color:var(--accent);text-decoration:none}
+  a:hover{text-decoration:underline}
+
+  /* top bar */
+  header.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--surface);
+    border-bottom:1px solid var(--line);}
+  .bar-in{max-width:1180px;margin:0 auto;
+    padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));}
+  .bar-top{display:flex;align-items:center;gap:12px;padding-block:10px;}
+  .brand{font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:1.05rem;letter-spacing:-.01em;
+    display:flex;align-items:center;gap:9px;min-width:0;}
+  .brand .dot{width:11px;height:11px;border-radius:50%;background:var(--accent);flex:none;
+    box-shadow:0 0 0 4px var(--accent-soft)}
+  .brand span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .bar-actions{margin-left:auto;display:flex;align-items:center;gap:8px;flex:none}
+  .iconbtn{border:1px solid var(--line);background:var(--surface-2);color:var(--fg);cursor:pointer;
+    border-radius:9px;height:36px;min-width:36px;padding:0 10px;font-size:.9rem;display:inline-flex;
+    align-items:center;gap:6px;font-family:inherit}
+  .iconbtn:hover{border-color:var(--accent)}
+  #tocToggle{display:none}
+
+  nav.tabs{display:flex;gap:4px;overflow-x:auto;padding-bottom:10px;scrollbar-width:none}
+  nav.tabs::-webkit-scrollbar{display:none}
+  .tab{border:1px solid transparent;background:transparent;color:var(--muted);cursor:pointer;
+    padding:8px 14px;border-radius:10px;font-size:.92rem;font-weight:600;white-space:nowrap;font-family:inherit}
+  .tab:hover{color:var(--fg);background:var(--surface-2)}
+  .tab[aria-selected="true"]{color:#fff;background:var(--accent);border-color:var(--accent)}
+  :root[data-theme="dark"] .tab[aria-selected="true"],
+  :root:not([data-theme="light"]) .tab[aria-selected="true"]{color:#0d1016}
+  @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .tab[aria-selected="true"]{color:#0d1016}}
+
+  /* shell */
+  .shell{max-width:1180px;margin:0 auto;display:flex;gap:30px;align-items:flex-start;
+    padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+    padding-block:26px;}
+  aside.toc{position:sticky;top:calc(118px + env(safe-area-inset-top,0px));flex:none;width:252px;
+    max-height:calc(100vh - 140px);overflow:auto;padding-right:6px}
+  .toc h4{font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:0 0 8px}
+  #tocFilter{width:100%;border:1px solid var(--line);background:var(--surface);color:var(--fg);
+    border-radius:9px;padding:8px 10px;font-size:.85rem;margin-bottom:10px;font-family:inherit}
+  .toc ul{list-style:none;margin:0;padding:0}
+  .toc li{margin:0}
+  .toc a{display:block;color:var(--muted);font-size:.86rem;padding:4px 8px;border-radius:7px;
+    border-left:2px solid transparent;line-height:1.35}
+  .toc a:hover{color:var(--fg);background:var(--surface-2);text-decoration:none}
+  .toc a.h3{padding-left:18px;font-size:.82rem}
+  .toc a.active{color:var(--accent);border-left-color:var(--accent);background:var(--accent-soft);font-weight:600}
+  .toc a.hide{display:none}
+
+  main{flex:1 1 auto;min-width:0;max-width:var(--maxw)}
+  .updated{color:var(--muted);font-size:.82rem;margin:-6px 0 20px}
+  .hint{color:var(--muted);font-size:.8rem;border:1px dashed var(--line);border-radius:10px;
+    padding:9px 12px;margin-bottom:22px;background:var(--surface)}
+
+  /* content typography */
+  article{min-width:0}
+  article h1{font-family:"Space Grotesk",sans-serif;font-size:1.9rem;line-height:1.2;letter-spacing:-.02em;
+    margin:.2em 0 .5em;text-wrap:balance}
+  article h2{font-family:"Space Grotesk",sans-serif;font-size:1.4rem;line-height:1.25;letter-spacing:-.01em;
+    margin:2em 0 .6em;padding-top:.5em;border-top:1px solid var(--line);text-wrap:balance}
+  article h3{font-family:"Space Grotesk",sans-serif;font-size:1.12rem;margin:1.6em 0 .4em;text-wrap:balance}
+  article h4{font-size:1rem;margin:1.3em 0 .3em;color:var(--fg)}
+  article p{margin:.7em 0}
+  article ul,article ol{margin:.6em 0;padding-left:1.4em}
+  article li{margin:.3em 0}
+  article strong{font-weight:700}
+  article a{word-break:break-word}
+  article code{background:var(--code-bg);border:1px solid var(--line);border-radius:5px;
+    padding:.08em .35em;font-size:.88em;font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+  article pre{background:var(--code-bg);border:1px solid var(--line);border-radius:10px;padding:14px 16px;
+    overflow-x:auto;margin:1em 0}
+  article pre code{background:none;border:none;padding:0;font-size:.85em;white-space:pre}
+  article blockquote{border-left:3px solid var(--accent);margin:1em 0;padding:.2em 0 .2em 14px;color:var(--muted)}
+  .table-wrap{overflow-x:auto;margin:1.1em 0;border:1px solid var(--line);border-radius:12px}
+  article table{border-collapse:collapse;width:100%;font-size:.9rem;min-width:420px}
+  article th,article td{border-bottom:1px solid var(--line);padding:9px 12px;text-align:left;vertical-align:top}
+  article th{background:var(--surface-2);font-weight:600;font-family:"Space Grotesk",sans-serif}
+  article tr:last-child td{border-bottom:none}
+  article td br{content:"";display:block;margin:2px 0}
+  mark{background:var(--mark);color:inherit;border-radius:3px;padding:0 2px}
+  :target{scroll-margin-top:130px}
+
+  /* diagrams */
+  figure.diagram{margin:24px 0}
+  .dgm-wrap{border:1px solid var(--line);background:var(--surface);border-radius:14px;padding:18px 16px;
+    overflow-x:auto;box-shadow:var(--shadow)}
+  svg.dgm{width:100%;height:auto;display:block;min-width:460px}
+  figure.diagram figcaption{color:var(--muted);font-size:.82rem;margin-top:10px;text-align:center}
+  .dgm .n{fill:var(--chip);stroke:var(--line);stroke-width:1.5}
+  .dgm .na{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5}
+  .dgm .bar{fill:var(--accent);opacity:.85}
+  .dgm .t{fill:var(--fg);font-family:Inter,sans-serif;font-size:14px;font-weight:600}
+  .dgm .tm{fill:var(--muted);font-family:Inter,sans-serif;font-size:12px}
+  .dgm .ar{stroke:var(--muted);stroke-width:1.8;fill:none}
+
+  @media (max-width:880px){
+    aside.toc{position:fixed;left:0;right:0;top:0;bottom:0;width:auto;max-height:none;z-index:40;
+      background:var(--bg);padding:max(16px,env(safe-area-inset-left,0px));padding-top:16px;display:none;
+      overflow:auto}
+    aside.toc.open{display:block}
+    #tocToggle{display:inline-flex}
+    .toc-close{display:flex;justify-content:flex-end;margin-bottom:8px}
+    main{max-width:100%}
+  }
+  @media (min-width:881px){.toc-close{display:none}}
+</style>
+
+<header class="bar">
+  <div class="bar-in">
+    <div class="bar-top">
+      <div class="brand"><span class="dot"></span><span>Cẩm nang Claude &amp; AI</span></div>
+      <div class="bar-actions">
+        <button class="iconbtn" id="tocToggle" aria-label="Mục lục">☰ Mục lục</button>
+        <button class="iconbtn" id="themeBtn" aria-label="Đổi nền sáng/tối"><span id="themeIcon">◐</span></button>
+      </div>
+    </div>
+    <nav class="tabs" id="tabs" role="tablist"></nav>
+  </div>
+</header>
+
+<div class="shell">
+  <aside class="toc" id="toc">
+    <div class="toc-close"><button class="iconbtn" id="tocCloseBtn">Đóng ✕</button></div>
+    <h4>Mục lục</h4>
+    <input id="tocFilter" placeholder="Lọc mục lục…" autocomplete="off">
+    <ul id="tocList"></ul>
+  </aside>
+  <main>
+    <p class="hint">Mẹo: nhấn <strong>Ctrl/Cmd + F</strong> để tìm nhanh trong trang. Các tab cập nhật riêng bằng lệnh <code>/capnhat-cam-nang</code>.</p>
+    <article id="content" aria-live="polite"></article>
+  </main>
+</div>
+
+<script>
+const TABS=[
+  {id:"claude",label:"Claude",file:"claude.md"},
+  {id:"ai",label:"AI · Agent · Tin tức",file:"ai-agent.md"},
+  {id:"codex",label:"Codex",file:"codex.md"},
+  {id:"antigravity",label:"Antigravity",file:"antigravity.md"},
+];
+
+const DIAGRAMS={
+ecosystem:`<figure class="diagram"><div class="dgm-wrap"><svg class="dgm" viewBox="0 0 720 300" role="img" aria-label="Bản đồ hệ sinh thái Claude bốn tầng">
+<defs><marker id="ah" markerWidth="10" markerHeight="10" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6" fill="none" stroke="var(--muted)" stroke-width="1.6"/></marker></defs>
+<g><rect class="na" x="8" y="6" width="704" height="56" rx="12"/><text class="t" x="28" y="30">1 · Nơi làm việc</text><text class="tm" x="28" y="50">Chat · Cowork · Claude Code · API</text></g>
+<line class="ar" x1="360" y1="62" x2="360" y2="78" marker-end="url(#ah)"/>
+<g><rect class="n" x="8" y="80" width="704" height="56" rx="12"/><text class="t" x="28" y="104">2 · Bộ não — Model</text><text class="tm" x="28" y="124">Fable · Opus · Sonnet · Haiku</text></g>
+<line class="ar" x1="360" y1="136" x2="360" y2="152" marker-end="url(#ah)"/>
+<g><rect class="n" x="8" y="154" width="704" height="56" rx="12"/><text class="t" x="28" y="178">3 · Đôi tay — Connectors / MCP</text><text class="tm" x="28" y="198">Gmail · Drive · Sheets · Notion…</text></g>
+<line class="ar" x1="360" y1="210" x2="360" y2="226" marker-end="url(#ah)"/>
+<g><rect class="n" x="8" y="228" width="704" height="56" rx="12"/><text class="t" x="28" y="252">4 · Sổ tay nghề — Skills</text><text class="tm" x="28" y="272">Làm đúng cách của bạn</text></g>
+</svg></div><figcaption>Bốn tầng: bạn giao việc ở một nơi làm việc, cùng một bộ não xử lý, dùng connectors để chạm công cụ và skills để làm đúng cách của bạn.</figcaption></figure>`,
+
+levels:`<figure class="diagram"><div class="dgm-wrap"><svg class="dgm" viewBox="0 0 720 180" role="img" aria-label="Ba cấp độ: Chatbot, Copilot, Agent">
+<defs><marker id="ah2" markerWidth="10" markerHeight="10" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6" fill="none" stroke="var(--muted)" stroke-width="1.6"/></marker></defs>
+<g><rect class="n" x="8" y="20" width="218" height="86" rx="12"/><text class="t" x="24" y="50">Chatbot</text><text class="tm" x="24" y="72">Hỏi — đáp.</text><text class="tm" x="24" y="90">Chỉ trả lời bằng chữ.</text></g>
+<g><rect class="n" x="251" y="20" width="218" height="86" rx="12"/><text class="t" x="267" y="50">Copilot</text><text class="tm" x="267" y="72">Gợi ý khi bạn đang làm.</text><text class="tm" x="267" y="90">Bạn vẫn cầm lái.</text></g>
+<g><rect class="na" x="494" y="20" width="218" height="86" rx="12"/><text class="t" x="510" y="50">Agent</text><text class="tm" x="510" y="72">Tự lên kế hoạch,</text><text class="tm" x="510" y="90">tự làm nhiều bước.</text></g>
+<line class="ar" x1="226" y1="63" x2="249" y2="63" marker-end="url(#ah2)"/>
+<line class="ar" x1="469" y1="63" x2="492" y2="63" marker-end="url(#ah2)"/>
+<text class="tm" x="360" y="150" text-anchor="middle">Mức tự chủ và khả năng dùng công cụ tăng dần →</text>
+</svg></div><figcaption>Ba cấp độ của trợ lý AI. Agent là khi AI tự dùng công cụ và làm nhiều bước thay bạn.</figcaption></figure>`,
+
+models:`<figure class="diagram"><div class="dgm-wrap"><svg class="dgm" viewBox="0 0 720 230" role="img" aria-label="Bốn dòng model xếp theo sức mạnh">
+<text class="tm" x="24" y="24">Mạnh hơn · chậm hơn · tốn hạn mức hơn →</text>
+<rect class="bar" x="70" y="150" width="120" height="40" rx="6"/><text class="t" x="130" y="208" text-anchor="middle">Haiku</text><text class="tm" x="130" y="142" text-anchor="middle">nhẹ nhất</text>
+<rect class="bar" x="230" y="115" width="120" height="75" rx="6"/><text class="t" x="290" y="208" text-anchor="middle">Sonnet</text>
+<rect class="bar" x="390" y="78" width="120" height="112" rx="6"/><text class="t" x="450" y="208" text-anchor="middle">Opus</text>
+<rect class="bar" x="550" y="42" width="120" height="148" rx="6"/><text class="t" x="610" y="208" text-anchor="middle">Fable</text><text class="tm" x="610" y="34" text-anchor="middle">mạnh nhất</text>
+<line class="ar" x1="60" y1="190" x2="690" y2="190"/>
+</svg></div><figcaption>Bốn dòng model Claude. Khuyến nghị: bắt đầu từ Opus, việc khó lên Fable, việc nhẹ xuống Sonnet/Haiku.</figcaption></figure>`,
+
+mcp:`<figure class="diagram"><div class="dgm-wrap"><svg class="dgm" viewBox="0 0 720 260" role="img" aria-label="Cách MCP kết nối Claude với công cụ">
+<g><rect class="na" x="20" y="100" width="150" height="60" rx="12"/><text class="t" x="95" y="136" text-anchor="middle">Claude</text></g>
+<g><rect class="n" x="285" y="100" width="150" height="60" rx="12"/><text class="t" x="360" y="128" text-anchor="middle">MCP</text><text class="tm" x="360" y="148" text-anchor="middle">ổ cắm chung</text></g>
+<line class="ar" x1="170" y1="130" x2="285" y2="130"/>
+<g><rect class="n" x="545" y="20" width="155" height="44" rx="9"/><text class="tm" x="622" y="47" text-anchor="middle">Gmail</text></g>
+<g><rect class="n" x="545" y="72" width="155" height="44" rx="9"/><text class="tm" x="622" y="99" text-anchor="middle">Google Drive</text></g>
+<g><rect class="n" x="545" y="124" width="155" height="44" rx="9"/><text class="tm" x="622" y="151" text-anchor="middle">Sheets</text></g>
+<g><rect class="n" x="545" y="176" width="155" height="44" rx="9"/><text class="tm" x="622" y="203" text-anchor="middle">Notion · Web…</text></g>
+<line class="ar" x1="435" y1="130" x2="545" y2="42"/>
+<line class="ar" x1="435" y1="130" x2="545" y2="94"/>
+<line class="ar" x1="435" y1="130" x2="545" y2="146"/>
+<line class="ar" x1="435" y1="130" x2="545" y2="198"/>
+</svg></div><figcaption>MCP là ổ cắm chung: một chuẩn để Claude chạm vào Gmail, Drive, Sheets, Notion và nhiều công cụ khác.</figcaption></figure>`,
+
+agentloop:`<figure class="diagram"><div class="dgm-wrap"><svg class="dgm" viewBox="0 0 720 260" role="img" aria-label="Vòng lặp của một agent">
+<defs><marker id="ah3" markerWidth="10" markerHeight="10" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6" fill="none" stroke="var(--muted)" stroke-width="1.6"/></marker></defs>
+<g><rect class="na" x="40" y="105" width="150" height="54" rx="12"/><text class="t" x="115" y="137" text-anchor="middle">Nhận mục tiêu</text></g>
+<g><rect class="n" x="230" y="30" width="150" height="54" rx="12"/><text class="t" x="305" y="62" text-anchor="middle">Lập kế hoạch</text></g>
+<g><rect class="n" x="430" y="30" width="150" height="54" rx="12"/><text class="t" x="505" y="62" text-anchor="middle">Dùng công cụ</text></g>
+<g><rect class="n" x="430" y="180" width="150" height="54" rx="12"/><text class="t" x="505" y="212" text-anchor="middle">Quan sát kết quả</text></g>
+<g><rect class="na" x="230" y="180" width="150" height="54" rx="12"/><text class="t" x="305" y="205" text-anchor="middle">Trả kết quả</text><text class="tm" x="305" y="223" text-anchor="middle">khi đã đủ</text></g>
+<line class="ar" x1="190" y1="125" x2="228" y2="70" marker-end="url(#ah3)"/>
+<line class="ar" x1="380" y1="57" x2="428" y2="57" marker-end="url(#ah3)"/>
+<line class="ar" x1="505" y1="84" x2="505" y2="178" marker-end="url(#ah3)"/>
+<path class="ar" d="M430,207 C360,207 360,150 320,120" marker-end="url(#ah3)" style="stroke-dasharray:5 4"/>
+<text class="tm" x="372" y="150">chưa đủ → lặp</text>
+<line class="ar" x1="430" y1="207" x2="382" y2="207" marker-end="url(#ah3)"/>
+</svg></div><figcaption>Agent chạy theo vòng lặp: lên kế hoạch, dùng công cụ, xem kết quả, lặp lại cho tới khi đủ rồi trả về.</figcaption></figure>`,
+
+prompt6:`<figure class="diagram"><div class="dgm-wrap"><svg class="dgm" viewBox="0 0 720 220" role="img" aria-label="Công thức prompt sáu thành phần">
+<g><rect class="na" x="10" y="20" width="225" height="80" rx="12"/><text class="t" x="28" y="52">1 · Vai trò</text><text class="tm" x="28" y="76">Claude đóng vai ai</text></g>
+<g><rect class="n" x="247" y="20" width="225" height="80" rx="12"/><text class="t" x="265" y="52">2 · Bối cảnh</text><text class="tm" x="265" y="76">Thông tin nền, dữ liệu</text></g>
+<g><rect class="n" x="484" y="20" width="226" height="80" rx="12"/><text class="t" x="502" y="52">3 · Nhiệm vụ</text><text class="tm" x="502" y="76">Việc cần làm, mục đích</text></g>
+<g><rect class="n" x="10" y="112" width="225" height="80" rx="12"/><text class="t" x="28" y="144">4 · Định dạng</text><text class="tm" x="28" y="168">Dài, bố cục, giọng</text></g>
+<g><rect class="n" x="247" y="112" width="225" height="80" rx="12"/><text class="t" x="265" y="144">5 · Ví dụ</text><text class="tm" x="265" y="168">Mẫu kết quả bạn thích</text></g>
+<g><rect class="n" x="484" y="112" width="226" height="80" rx="12"/><text class="t" x="502" y="144">6 · Ràng buộc</text><text class="tm" x="502" y="168">Tránh gì, giới hạn gì</text></g>
+</svg></div><figcaption>Prompt tốt thường có sáu phần. Thiếu bối cảnh là lý do số một khiến kết quả chung chung.</figcaption></figure>`,
+};
+
+const cache={};
+const content=document.getElementById("content");
+const tocList=document.getElementById("tocList");
+const tabsEl=document.getElementById("tabs");
+let observer=null;
+
+// build tab buttons
+TABS.forEach(t=>{
+  const b=document.createElement("button");
+  b.className="tab";b.textContent=t.label;b.setAttribute("role","tab");b.dataset.id=t.id;
+  b.setAttribute("aria-selected","false");
+  b.onclick=()=>{location.hash=t.id;};
+  tabsEl.appendChild(b);
+});
+
+function slug(s,i){return (s.toLowerCase().replace(/[^a-z0-9à-ỹ]+/gi,"-").replace(/^-+|-+$/g,"").slice(0,40)||"h")+"-"+i;}
+
+async function getMd(file){
+  if(cache[file])return cache[file];
+  try{
+    const r=await fetch(file);
+    if(!r.ok)throw new Error(r.status);
+    const txt=await r.text();cache[file]=txt;return txt;
+  }catch(e){return "# Chưa tải được nội dung\n\nKhông đọc được file **"+file+"**. Nếu đang xem bản thử, hãy mở lại qua link đã xuất bản.";}
+}
+
+function injectDiagrams(html){
+  return html.replace(/<p>::diagram:(\w+)::<\/p>/g,(m,name)=>DIAGRAMS[name]||"");
+}
+
+async function loadTab(id){
+  const tab=TABS.find(t=>t.id===id)||TABS[0];
+  [...tabsEl.children].forEach(b=>b.setAttribute("aria-selected",String(b.dataset.id===tab.id)));
+  const md=await getMd(tab.file);
+  let html=injectDiagrams(marked.parse(md));
+  content.innerHTML=html;
+  // wrap tables for horizontal scroll
+  content.querySelectorAll("table").forEach(t=>{
+    if(t.parentElement.classList.contains("table-wrap"))return;
+    const w=document.createElement("div");w.className="table-wrap";
+    t.parentNode.insertBefore(w,t);w.appendChild(t);
+  });
+  // external links open in new tab
+  content.querySelectorAll('a[href^="http"]').forEach(a=>{a.target="_blank";a.rel="noopener noreferrer";});
+  buildTOC();
+  window.scrollTo(0,0);
+  document.getElementById("toc").classList.remove("open");
+}
+
+function buildTOC(){
+  tocList.innerHTML="";
+  const heads=content.querySelectorAll("h2,h3");
+  if(observer)observer.disconnect();
+  const links=[];
+  heads.forEach((h,i)=>{
+    const id=slug(h.textContent,i);h.id=id;
+    const li=document.createElement("li");
+    const a=document.createElement("a");
+    a.href="#"+id;a.textContent=h.textContent;
+    a.className=h.tagName==="H3"?"h3":"h2";
+    a.onclick=e=>{e.preventDefault();document.getElementById(id).scrollIntoView({behavior:"smooth",block:"start"});history.replaceState(null,"","#"+currentTab()+"::"+id);document.getElementById("toc").classList.remove("open");};
+    li.appendChild(a);tocList.appendChild(li);links.push(a);
+  });
+  // active on scroll
+  observer=new IntersectionObserver(entries=>{
+    entries.forEach(en=>{
+      if(en.isIntersecting){
+        const id=en.target.id;
+        links.forEach(a=>a.classList.toggle("active",a.getAttribute("href")==="#"+id));
+      }
+    });
+  },{rootMargin:"-120px 0px -70% 0px"});
+  heads.forEach(h=>observer.observe(h));
+  applyFilter();
+}
+
+function currentTab(){const h=location.hash.replace(/^#/,"").split("::")[0];return TABS.find(t=>t.id===h)?h:"claude";}
+
+function applyFilter(){
+  const q=document.getElementById("tocFilter").value.trim().toLowerCase();
+  [...tocList.querySelectorAll("a")].forEach(a=>{
+    a.classList.toggle("hide",q&&!a.textContent.toLowerCase().includes(q));
+  });
+}
+document.getElementById("tocFilter").addEventListener("input",applyFilter);
+
+// theme
+const root=document.documentElement;
+function setTheme(t){
+  try{if(t){root.setAttribute("data-theme",t);localStorage.setItem("camnang-theme",t);}else{root.removeAttribute("data-theme");localStorage.removeItem("camnang-theme");}}catch(e){}
+  document.getElementById("themeIcon").textContent = t==="dark"?"☾":(t==="light"?"☀":"◐");
+}
+try{const saved=localStorage.getItem("camnang-theme");if(saved)setTheme(saved);}catch(e){}
+document.getElementById("themeBtn").onclick=()=>{
+  const cur=root.getAttribute("data-theme");
+  const dark=window.matchMedia&&window.matchMedia("(prefers-color-scheme:dark)").matches;
+  const isDark=cur?cur==="dark":dark;
+  setTheme(isDark?"light":"dark");
+};
+
+// mobile toc
+document.getElementById("tocToggle").onclick=()=>document.getElementById("toc").classList.toggle("open");
+document.getElementById("tocCloseBtn").onclick=()=>document.getElementById("toc").classList.remove("open");
+
+// routing
+function route(){loadTab(currentTab());}
+window.addEventListener("hashchange",()=>{
+  const parts=location.hash.replace(/^#/,"").split("::");
+  const tab=parts[0];
+  if(TABS.find(t=>t.id===tab) && tab!==[...tabsEl.children].find(b=>b.getAttribute("aria-selected")==="true")?.dataset.id){
+    loadTab(tab).then(()=>{if(parts[1]){const el=document.getElementById(parts[1]);if(el)el.scrollIntoView();}});
+  }
+});
+route();
+</script>
