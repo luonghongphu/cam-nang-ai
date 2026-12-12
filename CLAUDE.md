@@ -10,3 +10,14 @@ Web app tĩnh 4 tab cho người non-tech (Claude, AI/Agent/Tin tức, Codex, An
 - Cập nhật nội dung: `skill/capnhat-cam-nang` (lệnh /capnhat-cam-nang).
 
 Khi sửa nội dung: giữ nguyên marker `::diagram:...::` và dòng "Cập nhật lần cuối".
+
+## Khối bài học (tab Claude, từ 12/2026)
+Viết trong .md bằng khối code có tên; index.html tự biến thành giao diện:
+- ```bai-hoc``` ngay dưới tiêu đề ###: `id:` (duy nhất, KHÔNG đổi vì tiến độ người học lưu theo id),
+  `cap:` (1/2/3), `thoi-gian:`, `nho:` (tóm tắt 30 giây, 1 dòng, cho phép **đậm**). Số "Bài n/N" tự đánh.
+- ```thu-ngay```: mô tả, dòng `---`, rồi câu lệnh mẫu (có nút sao chép).
+- ```trac-nghiem```: `? câu hỏi`, `- đáp án sai`, `+ đáp án đúng`, `> giải thích`; cách câu bằng dòng trống.
+- ```soan-prompt``` (khung soạn prompt 6 phần), ```thuc-hanh``` (`id:`, `cap:`, `tieu-de:`, `mo-ta:`,
+  `do-thoi-gian: co`, các bước `- ...`), ```lo-trinh``` (mỗi dòng `cấp | tên | ghi chú`).
+- Sơ đồ mới: `token` (kéo thả), `context`, `modelpick`, `limit`, `pms`.
+Khi cập nhật nội dung: giữ nguyên các khối này; nếu sửa thông tin trong bài thì sửa luôn tóm tắt/câu hỏi cho khớp.

@@ -14,6 +14,16 @@ Tài liệu này gom mọi thứ bạn cần biết để dùng Claude và AI Ag
 - Muốn hệ thống hoá tri thức cá nhân: đọc Phần 13 (Second Brain). Muốn xem 24 tình huống thực tế kèm prompt mẫu để copy dùng ngay: đọc Phần 13A.
 - Luôn đọc Phần 14 (an toàn, bảo mật) trước khi cho AI truy cập dữ liệu thật.
 
+
+
+**Mới: học theo lộ trình 3 cấp.** Mỗi bài có phần "Nhớ trong 30 giây", hình minh hoạ, bài "Thử ngay" 3–5 phút và câu hỏi tự kiểm tra. Bấm "Đánh dấu đã học xong" cuối mỗi bài; tiến độ lưu ngay trên trình duyệt của bạn, không cần đăng nhập.
+
+```lo-trinh
+1 | Dùng Claude giỏi mỗi ngày | 10 bài ngắn và 1 bài thực hành bằng việc thật. Đủ cho phần lớn công việc văn phòng.
+2 | Cho Claude "tay chân": Connectors, Skills, Second Brain | Đang soạn bài tập (đợt sau). Tạm thời đọc Phần 7, 8 và 13.
+3 | Tự làm công cụ: Claude Code, API, đưa web lên mạng | Đang soạn bài tập (đợt sau). Tạm thời đọc Phần 9 đến 12C.
+```
+
 **Bức tranh tổng quan bằng một câu:** *Model* là "bộ não" (Fable, Opus, Sonnet, Haiku). *Sản phẩm* là "cơ thể" để bạn dùng bộ não đó (app chat, Claude Code, Cowork…). *Connectors/MCP* là "đôi tay" để Claude chạm vào Gmail, Drive, Notion… *Skills* là "sổ tay nghề" dạy Claude làm một việc theo đúng cách của bạn. *API* là "cổng sau" để bạn đưa bộ não vào app của riêng mình. *Agent* là khi tất cả những thứ trên ghép lại thành một trợ lý tự lên kế hoạch và tự làm nhiều bước.
 
 Bản đồ hệ sinh thái Claude · 4 tầng
@@ -45,6 +55,15 @@ Mỗi thuật ngữ in nghiêng đều có giải thích trong Phụ lục "Từ
 
 ### 1.3. Token: "đơn vị tiền tệ" của AI
 
+```bai-hoc
+id: token
+cap: 1
+thoi-gian: 7 phút
+nho: Token là "tiền xu" của AI. Mỗi lần bạn gửi tin, Claude đọc lại **toàn bộ** cuộc trò chuyện từ đầu, nên chat càng dài càng tốn. Đổi chủ đề thì mở cuộc chat mới.
+```
+
+::diagram:token::
+
 **Token** là mẩu chữ nhỏ mà AI dùng để đọc và viết. Một từ tiếng Anh thường khoảng 1 đến 1,5 token. Tiếng Việt có dấu thường tốn nhiều token hơn tiếng Anh cho cùng một ý.
 
 Token quan trọng vì:
@@ -53,11 +72,60 @@ Token quan trọng vì:
 - **Giới hạn sử dụng:** với gói Pro/Max, hạn mức của bạn thực chất cũng được tính theo lượng token và độ nặng của model.
 - **Mỗi lượt chat gửi lại toàn bộ lịch sử:** cuộc trò chuyện càng dài, mỗi câu hỏi mới càng tốn nhiều token. Đây là lý do nên mở cuộc trò chuyện mới khi chuyển chủ đề.
 
+```thu-ngay
+Mở một cuộc chat mới trên Claude, dán câu dưới đây và xem Claude giải thích.
+---
+Câu "Tối ưu SEO cho website bán giày" bằng tiếng Việt và bản dịch tiếng Anh, bản nào tốn nhiều token hơn? Ước lượng mỗi bản khoảng bao nhiêu token và giải thích ngắn gọn vì sao, cho người không biết kỹ thuật.
+```
+
+```trac-nghiem
+? Bạn chat 2 tiếng về khách A, giờ muốn hỏi về khách B. Nên làm gì?
+- Hỏi tiếp luôn trong cuộc chat đó cho tiện
++ Mở cuộc chat mới (hoặc vào Project của khách B)
+- Gõ "hãy quên khách A đi" rồi hỏi tiếp
+> Chat mới thì nhẹ: Claude không phải đọc lại 2 tiếng về khách A mỗi lần trả lời, đỡ tốn hạn mức và không lẫn thông tin. Gõ "hãy quên" không làm lịch sử biến mất, Claude vẫn đọc lại nó.
+
+? Khi dùng API (trả tiền theo token), phần nào thường đắt hơn?
+- Phần bạn gửi vào (đầu vào)
++ Phần AI viết ra (đầu ra), đắt hơn khoảng 5 lần
+- Hai phần bằng giá nhau
+> Đầu ra thường đắt hơn đầu vào khoảng 5 lần. Vì vậy yêu cầu "trả lời ngắn gọn" cũng là một cách tiết kiệm.
+```
+
 ### 1.4. Context window: "trí nhớ ngắn hạn"
+
+```bai-hoc
+id: context
+cap: 1
+thoi-gian: 6 phút
+nho: Context window là "mặt bàn làm việc" của Claude: tin nhắn, file, kết quả tìm web đều nằm trên bàn. Bàn đầy thì giấy cũ bị tóm tắt hoặc rơi mất. Mỗi cuộc chat mới là một cái bàn trống.
+```
+
+::diagram:context::
 
 **Context window (cửa sổ ngữ cảnh)** là lượng thông tin tối đa model "nhìn thấy" cùng lúc trong một cuộc trò chuyện: tin nhắn, file đính kèm, kết quả tìm kiếm, câu trả lời của chính nó. Các model Claude hiện đại có cửa sổ ngữ cảnh rất lớn (hàng trăm nghìn đến khoảng 1 triệu token, tương đương vài cuốn sách).
 
 Khi vượt quá, phần cũ sẽ bị tóm tắt hoặc bị "quên". Model **không tự nhớ** giữa các cuộc trò chuyện khác nhau, trừ khi bạn bật tính năng Memory hoặc dùng Projects (xem Phần 5).
+
+```thu-ngay
+Vào một cuộc chat dài bạn đang có, dán câu dưới đây để xem Claude còn "nhớ" những gì trên bàn.
+---
+Tóm tắt giúp tôi trong 5 gạch đầu dòng: từ đầu cuộc trò chuyện tới giờ, bạn đang nắm những thông tin gì về tôi và công việc đang làm? Điều gì bạn không chắc?
+```
+
+```trac-nghiem
+? Hôm qua bạn gửi file báo cáo trong một cuộc chat. Hôm nay mở cuộc chat mới và hỏi "file hôm qua nói gì?". Chuyện gì xảy ra?
+- Claude nhớ rõ vì hôm qua đã đọc rồi
++ Claude không thấy file đó, trừ khi file nằm trong Project hoặc bạn bật Memory, tìm lại chat cũ
+- Claude tự tìm file trong máy tính của bạn
+> Mỗi cuộc chat là một bàn riêng. Muốn Claude lúc nào cũng có tài liệu, hãy để file trong kho tài liệu của Project (bài 7).
+
+? Dấu hiệu nào cho thấy cuộc chat đã quá dài?
+- Claude trả lời nhanh hơn
++ Claude bắt đầu quên yêu cầu ban đầu, hoặc lặp lại lỗi bạn đã sửa
+- Claude trả lời ngắn hơn
+> Khi đó hãy nhờ Claude tóm tắt những điều đã chốt, rồi dán bản tóm tắt sang cuộc chat mới.
+```
 
 ### 1.5. Prompt, System prompt và Temperature
 
@@ -67,6 +135,13 @@ Khi vượt quá, phần cũ sẽ bị tóm tắt hoặc bị "quên". Model **k
 
 ### 1.6. Hallucination: khi AI "bịa"
 
+```bai-hoc
+id: bia
+cap: 1
+thoi-gian: 6 phút
+nho: AI có thể "bịa" rất tự tin: số liệu, link, trích dẫn không có thật, vì nó đoán câu chữ hợp lý chứ không tự kiểm tra sự thật. Ba thói quen chống bịa: **bật tìm web và đòi nguồn**, **đưa tài liệu gốc**, **cho phép Claude nói "không biết"**.
+```
+
 **Hallucination (ảo giác)** là khi AI trả lời sai nhưng nghe rất tự tin, ví dụ bịa ra số liệu, trích dẫn, đường link hoặc tên sách không có thật. Nguyên nhân là AI dự đoán câu chữ hợp lý chứ không kiểm tra sự thật.
 
 Cách giảm thiểu:
@@ -75,6 +150,28 @@ Cách giảm thiểu:
 - Cung cấp tài liệu gốc rồi yêu cầu AI chỉ trả lời dựa trên tài liệu đó.
 - Cho phép AI nói "tôi không biết", ví dụ: "Nếu không chắc, hãy nói rõ."
 - Luôn tự kiểm tra lại thông tin quan trọng về pháp lý, tài chính, y tế, số liệu báo cáo.
+
+```thu-ngay
+Thử "bẫy" Claude. Dán câu A vào một cuộc chat mới; dán câu B vào một cuộc chat mới khác (bật Web search). So sánh hai kết quả, rồi bấm thử từng link nguồn xem có mở được và có đúng con số đó không.
+---
+A: Cho tôi 3 số liệu thống kê về thị trường SEO Việt Nam năm 2026, kèm link nguồn.
+
+B: Cho tôi 3 số liệu thống kê về thị trường SEO Việt Nam năm 2026. Hãy tìm trên web và chỉ dùng số liệu có nguồn bấm vào được. Nếu không tìm thấy số liệu đáng tin, hãy nói rõ là không tìm thấy, đừng ước đoán.
+```
+
+```trac-nghiem
+? Claude đưa ra con số "tỷ lệ chuyển đổi trung bình ngành nha khoa là 4,7%" để bạn đưa vào báo cáo gửi khách. Bạn nên làm gì?
+- Dùng luôn, vì Claude rất thông minh
++ Hỏi nguồn và mở link kiểm tra; không có nguồn thì không đưa vào báo cáo
+- Làm tròn thành 5% cho đẹp
+> Số liệu gửi khách là trách nhiệm của bạn. Không có nguồn kiểm chứng được thì coi như chưa có số liệu.
+
+? Câu nào giúp giảm bịa nhiều nhất?
+- "Hãy trả lời thật chuyên nghiệp"
++ "Chỉ trả lời dựa trên tài liệu tôi gửi. Nếu tài liệu không có, hãy nói rõ là không có."
+- "Trả lời thật dài và chi tiết"
+> Giới hạn nguồn và cho phép nói "không có" là hai cách hiệu quả nhất.
+```
 
 ### 1.7. Reasoning / Extended thinking: AI "suy nghĩ trước khi nói"
 
@@ -86,6 +183,13 @@ Claude đọc được chữ, hình ảnh (ảnh chụp, biểu đồ, ảnh mà
 
 ### 1.9. Chatbot, Copilot và Agent: ba cấp độ
 
+```bai-hoc
+id: agent
+cap: 1
+thoi-gian: 6 phút
+nho: Chatbot chỉ trả lời. Copilot làm cùng bạn, bạn duyệt từng bước. Agent nhận mục tiêu rồi tự lên kế hoạch, tự dùng công cụ, tự làm nhiều bước. Thứ biến chatbot thành agent là **khả năng dùng công cụ** (tìm web, đọc file, ghi Sheet…).
+```
+
 ::diagram:levels::
 
 | Cấp độ | Cách hoạt động | Ví dụ |
@@ -95,6 +199,28 @@ Claude đọc được chữ, hình ảnh (ảnh chụp, biểu đồ, ảnh mà
 | Agent (tác tử) | Bạn giao mục tiêu, AI tự lên kế hoạch, tự dùng công cụ, tự làm nhiều bước rồi báo kết quả | Claude Code tự đọc project, sửa 10 file, chạy test, sửa lỗi |
 
 **Tool use (dùng công cụ)** là khả năng để AI gọi công cụ bên ngoài: tìm web, đọc file, gửi email, chạy code. Tool use là thứ biến chatbot thành agent. MCP (Phần 7) là chuẩn chung để gắn công cụ vào AI.
+
+```thu-ngay
+Cùng một việc, giao theo hai kiểu để cảm nhận khác biệt. Bật Web search trước khi thử, dán từng câu vào hai cuộc chat riêng.
+---
+Kiểu chatbot: Từ khoá "niềng răng trong suốt" là gì?
+
+Kiểu agent: Mục tiêu: tôi cần chọn 5 từ khoá phụ cho bài viết "niềng răng trong suốt". Hãy tự tìm trên web xem các bài đứng đầu Google đang nói về những ý nào, rồi đề xuất 5 từ khoá phụ kèm lý do. Cuối cùng liệt kê các bước bạn đã làm.
+```
+
+```trac-nghiem
+? Việc nào dưới đây là kiểu "agent"?
+- Hỏi Claude nghĩa của từ "canonical"
+- Claude trong Excel gợi ý công thức, bạn bấm chấp nhận
++ Giao "Kiểm tra 20 bài trên web khách, liệt kê bài thiếu meta description, ghi vào Sheet" và Claude tự làm hết
+> Agent: bạn giao mục tiêu, AI tự chia bước, tự dùng công cụ (đọc web, ghi Sheet) rồi báo kết quả.
+
+? Agent được cấp càng nhiều quyền (gửi mail, sửa file), bạn càng cần gì?
+- Viết prompt dài hơn
++ Đặt thêm "điểm duyệt" trước các bước quan trọng
+- Luôn dùng model mạnh nhất
+> Đây là nguyên tắc gốc của Phần 14: càng nhiều quyền càng cần nhiều điểm duyệt.
+```
 
 ### 1.10. RAG và Embedding (để hiểu Second Brain)
 
@@ -142,6 +268,15 @@ Anthropic lưu ý rằng chỉnh effort thường là cách hiệu quả hơn so
 
 ### 2.4. Chọn model theo việc (bảng tra nhanh)
 
+```bai-hoc
+id: model
+cap: 1
+thoi-gian: 5 phút
+nho: Không chắc thì dùng **Opus**. Việc nhanh, ngắn (email, dịch, tóm tắt) xuống **Sonnet**. Việc rất khó hoặc chạy nhiều giờ lên **Fable**. **Haiku** cho xử lý hàng loạt qua API. Làm chưa tốt thì thử tăng effort (mức suy nghĩ) trước khi đổi model.
+```
+
+::diagram:modelpick::
+
 | Việc bạn làm | Model gợi ý |
 | --- | --- |
 | Hỏi đáp nhanh, dịch, viết email, tóm tắt ngắn | Sonnet 5.5 |
@@ -149,6 +284,26 @@ Anthropic lưu ý rằng chỉnh effort thường là cách hiệu quả hơn so
 | Bài toán khó chưa có lời giải, kiến trúc hệ thống lớn, agent chạy dài | Fable 5.2 |
 | Xử lý hàng nghìn dòng dữ liệu, phân loại, chatbot cần phản hồi tức thì (qua API) | Haiku 5.5 |
 | Không chắc | Opus 5.5, rồi điều chỉnh lên hoặc xuống |
+
+```thu-ngay
+Liệt kê 4 việc bạn định nhờ Claude trong tuần này, thay vào chỗ trong ngoặc vuông rồi gửi. So sánh với lựa chọn của bạn khi dùng cây chọn model ở trên.
+---
+Tôi định dùng Claude cho 4 việc sau: [việc 1], [việc 2], [việc 3], [việc 4]. Với mỗi việc, nên dùng Haiku, Sonnet, Opus hay Fable, và mức effort nào? Giải thích ngắn gọn, ưu tiên tiết kiệm hạn mức.
+```
+
+```trac-nghiem
+? Bạn cần dịch nhanh một email tiếng Anh của khách. Model nào hợp nhất?
+- Fable
++ Sonnet
+- Model nào cũng tốn hạn mức như nhau nên chọn gì cũng được
+> Việc ngắn, đơn giản thì Sonnet nhanh và tiết kiệm. Model nặng làm hết hạn mức nhanh hơn.
+
+? Opus làm chưa tốt một bài phân tích khó. Nên thử gì trước?
++ Tăng effort của Opus và bổ sung thêm bối cảnh
+- Chuyển ngay sang Fable
+- Gửi lại y nguyên câu cũ 3 lần
+> Anthropic lưu ý: chỉnh effort thường hiệu quả hơn đổi model. Thiếu bối cảnh cũng là lý do hay gặp.
+```
 
 ### 2.5. Claude làm được và không làm được gì?
 
@@ -230,6 +385,15 @@ Từ tháng 10/2026, các gói Max, Ultra và Team kèm thêm **tín dụng API 
 
 ### 4.2. Giới hạn sử dụng hoạt động thế nào?
 
+```bai-hoc
+id: hanmuc
+cap: 1
+thoi-gian: 6 phút
+nho: Hạn mức có hai lớp: **phiên 5 giờ** (tính từ tin nhắn đầu tiên) và **giới hạn tuần**. Chat, Claude Code và Cowork dùng chung một hạn mức. Ba thứ ngốn nhất: model nặng và effort cao, chat dài với file lớn, và việc kiểu agent.
+```
+
+::diagram:limit::
+
 Anthropic không công bố số tin nhắn cố định. Hạn mức được tính theo **lượng tính toán** bạn dùng, gồm hai lớp:
 
 - **Phiên 5 giờ:** hạn mức tính trong mỗi khung 5 giờ kể từ tin nhắn đầu tiên. Hết thì chờ đến khi khung mới bắt đầu.
@@ -242,6 +406,26 @@ Những thứ làm **hết hạn mức nhanh**:
 - Việc kiểu agent (Cowork, Claude Code, Research) vì Claude gọi công cụ nhiều lần.
 
 **Claude Code và chat dùng chung một hạn mức.** Dùng nhiều ở chỗ này thì chỗ kia còn ít.
+
+```thu-ngay
+Vào claude.ai, mở Settings (Cài đặt) → Usage để xem bạn đã dùng bao nhiêu phần trăm của phiên hiện tại và của tuần. Ghi lại con số, rồi nhờ Claude gợi ý cách dùng tiết kiệm hơn.
+---
+Tuần này tôi đã dùng khoảng [X]% hạn mức tuần, phần lớn cho [loại việc, ví dụ: viết bài, phân tích file Excel]. Tôi đang dùng model [tên model]. Gợi ý 5 cách cụ thể để tôi dùng tiết kiệm hơn mà vẫn đủ làm việc.
+```
+
+```trac-nghiem
+? Bạn gửi tin nhắn đầu tiên lúc 9h sáng. Phiên 5 giờ này kết thúc lúc nào?
+- 0h đêm nay
++ Khoảng 14h chiều
+- Sau khi bạn ngừng dùng 5 giờ
+> Phiên 5 giờ tính từ tin nhắn đầu tiên của phiên: 9h cộng 5 giờ là 14h.
+
+? Cả sáng bạn dùng Claude Code làm công cụ. Buổi chiều chat thì báo gần hết hạn mức. Vì sao?
++ Claude Code và chat dùng chung một hạn mức
+- Chat có hạn mức riêng nhỏ hơn
+- Do mạng chậm
+> Dùng nhiều ở chỗ này thì chỗ kia còn ít. Việc kiểu agent như Claude Code ngốn nhiều nhất.
+```
 
 ### 4.3. Hết hạn mức thì làm gì?
 
@@ -265,6 +449,13 @@ Phần lớn sức mạnh của Claude nằm ở các tính năng bật/tắt tr
 
 ### 5.1. Projects: "phòng làm việc" riêng cho từng mảng
 
+```bai-hoc
+id: project
+cap: 1
+thoi-gian: 8 phút
+nho: Project là "phòng làm việc" riêng cho một khách hàng hoặc một mảng việc, gồm **chỉ dẫn** (Claude luôn làm theo) và **kho tài liệu** (Claude luôn dùng làm nền). Mỗi khách một Project là cách đơn giản nhất để có trợ lý riêng.
+```
+
 Mỗi Project là một không gian riêng có:
 
 - **Project instructions (chỉ dẫn dự án):** Claude luôn làm theo trong mọi cuộc chat của project. Ví dụ: "Bạn là trợ lý marketing của công ty X. Luôn viết tiếng Việt, giọng thân thiện, tránh từ ngữ quá kỹ thuật."
@@ -273,11 +464,60 @@ Mỗi Project là một không gian riêng có:
 
 **Mẹo:** tạo một project cho mỗi khách hàng, mỗi mảng việc (Marketing, Báo cáo tuần, Học AI…). Đây là cách đơn giản nhất để có "trợ lý riêng" mà không cần code.
 
+```thu-ngay
+Tạo Project đầu tiên cho một khách hàng (dùng tên ẩn danh nếu cần). Trên claude.ai vào Projects → Create project, đặt tên, rồi dán đoạn dưới vào ô Instructions (chỉ dẫn) và sửa phần trong ngoặc vuông. Sau đó tải lên 1–2 tài liệu đã bỏ thông tin nhạy cảm (brief, báo cáo cũ) và hỏi thử một câu.
+---
+Bạn là trợ lý SEO cho khách hàng [ngành và khu vực, ví dụ: chuỗi nha khoa ở Hà Nội]. Mục tiêu của khách: [ví dụ: tăng lượt đặt lịch từ Google]. Luôn trả lời tiếng Việt, ngắn gọn, có gạch đầu dòng. Khi đề xuất từ khoá, luôn ghi ý định tìm kiếm. Không bịa số liệu; không chắc thì nói rõ.
+```
+
+```trac-nghiem
+? Bạn phụ trách 5 khách hàng. Cách tổ chức nào tốt nhất?
+- Một cuộc chat thật dài cho cả 5 khách
++ Mỗi khách một Project, có chỉ dẫn và tài liệu riêng
+- Mỗi lần hỏi lại dán toàn bộ thông tin khách vào
+> Project giữ bối cảnh riêng cho từng khách: không lẫn, không phải giải thích lại.
+
+? Muốn Claude luôn viết giọng thân thiện, tránh thuật ngữ khó trong mọi cuộc chat về khách A, bạn ghi điều này ở đâu?
++ Ô chỉ dẫn (Instructions) của Project khách A
+- Tin nhắn đầu tiên của từng cuộc chat
+- Tên của Project
+> Chỉ dẫn dự án áp dụng cho mọi cuộc chat trong Project đó.
+```
+
 ### 5.2. Memory: Claude nhớ bạn giữa các cuộc chat
+
+```bai-hoc
+id: memory
+cap: 1
+thoi-gian: 5 phút
+nho: Memory giúp Claude nhớ **bạn là ai** qua mọi cuộc chat. Phân biệt nhanh: Memory nhớ con người bạn, Project giữ bối cảnh của một khách hoặc một mảng việc, Skill dạy cách làm một việc cụ thể.
+```
+
+::diagram:pms::
 
 - **Generate memory from chat history:** Claude tự rút ra và nhớ những điều quan trọng về bạn (công việc, sở thích, dự án đang làm) để không phải giải thích lại.
 - **Search and reference past chats:** Claude có thể tìm lại các cuộc trò chuyện cũ khi bạn hỏi "hôm trước mình bàn về…".
 - Bạn xem, sửa, xoá được những gì Claude nhớ. Bật trong Settings.
+
+```thu-ngay
+Bật Memory trong Settings (nếu chưa bật), rồi dán câu dưới đây để kiểm tra Claude đang nhớ gì về bạn. Sửa ngay những điều sai hoặc đã cũ.
+---
+Bạn đang nhớ những gì về tôi? Liệt kê thành gạch đầu dòng. Chỗ nào bạn không chắc hoặc có thể đã cũ, hãy đánh dấu để tôi sửa.
+```
+
+```trac-nghiem
+? Bạn muốn Claude luôn biết "tôi làm SEO, thích trả lời ngắn, có gạch đầu dòng" trong mọi cuộc chat, kể cả ngoài Project. Dùng gì?
++ Memory (hoặc User preferences)
+- Một Project
+- Một Skill
+> Thông tin về con người bạn, áp dụng ở mọi nơi: Memory hoặc User preferences.
+
+? Bạn muốn mọi báo cáo SEO tuần đều theo đúng mẫu 5 mục của công ty. Dùng gì hợp nhất?
+- Memory
+- Gõ lại mẫu mỗi tuần
++ Một Skill "báo cáo SEO tuần"
+> Cách làm một việc lặp lại theo quy trình cố định là việc của Skill. Cấp 2 sẽ có bài tạo skill.
+```
 
 ### 5.3. Tìm kiếm web và Research
 
@@ -366,6 +606,13 @@ Quy tắc vàng: **hãy viết cho Claude như viết cho một đồng nghiệp
 
 ### 6.1. Công thức 6 thành phần
 
+```bai-hoc
+id: prompt
+cap: 1
+thoi-gian: 10 phút
+nho: Prompt tốt có 6 phần: **Vai trò, Bối cảnh, Nhiệm vụ, Ràng buộc, Định dạng, Ví dụ**. Thiếu bối cảnh là lý do số một khiến kết quả chung chung. Hãy viết như đang giao việc cho một đồng nghiệp mới rất giỏi nhưng chưa biết gì.
+```
+
 ::diagram:prompt6::
 
 Công thức prompt 6 thành phần
@@ -384,6 +631,23 @@ Công thức prompt 6 thành phần
 **Prompt yếu:** "Viết bài về marketing."
 
 **Prompt tốt:** "Bạn là chuyên viên content của một agency digital marketing. Hãy viết một bài LinkedIn khoảng 200 chữ cho giám đốc doanh nghiệp vừa và nhỏ, giải thích vì sao nên đo lường hiệu quả quảng cáo bằng doanh thu thay vì lượt click. Giọng chuyên nghiệp nhưng gần gũi, mở bài bằng một câu hỏi, kết bằng lời mời bình luận. Không dùng emoji."
+
+```soan-prompt
+```
+
+```trac-nghiem
+? Prompt "Viết 10 tiêu đề bài blog cho khách nha khoa" đang thiếu nhiều nhất phần nào?
+- Vai trò
++ Bối cảnh (khách ở đâu, muốn gì, người đọc là ai) và định dạng
+- Không thiếu gì
+> Có nhiệm vụ nhưng chưa có bối cảnh, ràng buộc, định dạng thì kết quả sẽ chung chung.
+
+? Claude viết chưa ưng ý. Câu phản hồi nào hiệu quả nhất?
+- "Viết lại hay hơn đi"
++ "Đoạn 2 dài quá, rút còn 3 câu; tiêu đề thêm từ khoá 'niềng răng'"
+- "Sai rồi"
+> Nói rõ chỗ nào và sửa thế nào thì Claude sửa đúng ngay lượt sau.
+```
 
 ### 6.3. Mười mẹo thực chiến
 
@@ -432,6 +696,26 @@ Khi giao việc cho Cowork hoặc Claude Code, hãy mô tả như giao việc ch
 - **Mục tiêu** và **định nghĩa "xong"** ("xong khi có file Excel tổng hợp 12 tháng, có biểu đồ").
 - **Nguồn dữ liệu** ở đâu, **được phép** làm gì (đọc, sửa, gửi?).
 - **Điểm dừng để hỏi** ("hỏi tôi trước khi gửi email hay xoá file").
+
+### 6.6. Bài thực hành tổng kết Cấp 1
+
+Ghép mọi thứ đã học vào một việc thật bạn làm hằng tuần. Đây là bài quan trọng nhất của Cấp 1: làm xong một lần là bạn có quy trình dùng lại mãi.
+
+```thuc-hanh
+id: cap1
+cap: 1
+tieu-de: Làm lại một báo cáo SEO hằng tuần cùng Claude
+mo-ta: Chọn một báo cáo bạn làm mỗi tuần (báo cáo traffic, thứ hạng từ khoá…). Mục tiêu: nhanh hơn ít nhất 30% mà chất lượng không giảm. Mất khoảng 45–60 phút.
+do-thoi-gian: co
+- Ghi lại thời gian bạn thường mất khi làm báo cáo này bằng tay.
+- Che thông tin nhạy cảm: thay tên khách, số điện thoại, giá bằng ký hiệu như [KHÁCH A] (bài 10, Phần 14).
+- Tạo hoặc mở Project cho khách đó, có chỉ dẫn và một báo cáo cũ làm mẫu (bài 7).
+- Soạn prompt đủ 6 phần bằng khung soạn prompt ở bài 9, đính kèm số liệu tuần này.
+- Chọn model: thường là Opus; nếu chỉ cần tóm tắt ngắn thì Sonnet (bài 5).
+- Đối chiếu mọi con số Claude đưa ra với số liệu gốc, đánh dấu chỗ sai (bài 3).
+- Phản hồi cụ thể để Claude sửa ít nhất một lượt, rồi lưu prompt tốt nhất vào chỉ dẫn của Project.
+- Ghi thời gian làm lần này và so sánh với lúc làm tay (ô bên dưới).
+```
 
 ## Phần 7: MCP và Connectors: cho Claude "đôi tay"
 
@@ -1912,12 +2196,39 @@ Nguyên tắc gốc: **AI càng được cấp nhiều quyền (đọc email, s�
 
 ### 14.1. Dữ liệu nào KHÔNG nên đưa vào AI
 
+```bai-hoc
+id: baomat
+cap: 1
+thoi-gian: 5 phút
+nho: Không đưa vào AI: mật khẩu, mã OTP, API key; số thẻ, tài khoản ngân hàng, CCCD; lương, hợp đồng, đơn giá riêng của khách; thông tin cá nhân của khách hàng cuối. Khi nghi ngờ: **thay tên thật bằng ký hiệu** ("khách A") trước khi dán.
+```
+
 - Mật khẩu, API key, token, mã OTP.
 - Số thẻ, số tài khoản ngân hàng, CCCD/hộ chiếu.
 - Lương, hồ sơ nhân sự, giá trị hợp đồng, đơn giá riêng của khách (trừ khi công ty cho phép và dùng gói doanh nghiệp).
 - Thông tin cá nhân của khách hàng cuối (số điện thoại, email, địa chỉ) nếu không cần thiết.
 
 Luôn tuân theo **chính sách dữ liệu của công ty** trước. Khi nghi ngờ: bỏ định danh ("khách A", "công ty ngành nha khoa") trước khi đưa vào.
+
+```thu-ngay
+Tập thói quen "che thông tin" trước khi dán. Dùng đoạn email giả dưới đây để nhờ Claude chỉ cách che; lần sau tự làm với email thật trước khi đưa vào AI.
+---
+Đây là một đoạn email ví dụ: "Chào chị Lan (0912 345 678), báo giá gói SEO cho Nha khoa Minh Anh là 25 triệu/tháng." Hãy chỉ ra những thông tin nhạy cảm, rồi viết lại bản đã che (dùng [TÊN], [SĐT], [GIÁ], [KHÁCH A]) để tôi có thể dán vào AI an toàn.
+```
+
+```trac-nghiem
+? Thông tin nào an toàn để dán vào Claude?
+- File Excel danh sách khách hàng có số điện thoại
+- Mật khẩu trang quản trị website để Claude đăng nhập giúp
++ Báo cáo traffic đã thay tên khách bằng "Khách A"
+> Số liệu đã bỏ tên thật thì an toàn hơn nhiều. Mật khẩu và thông tin cá nhân của khách hàng thì không bao giờ dán vào.
+
+? Bạn không chắc công ty có cho dùng dữ liệu khách với AI không. Làm gì trước?
++ Hỏi chính sách dữ liệu của công ty; trong lúc chờ, chỉ dùng bản đã che thông tin
+- Cứ dán vào, vì Claude bảo mật tốt
+- Dùng tài khoản cá nhân cho kín đáo
+> Chính sách công ty luôn đi trước. Che thông tin là cách an toàn khi chưa chắc.
+```
 
 ### 14.2. Quyền riêng tư theo loại tài khoản
 

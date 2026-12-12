@@ -78,6 +78,10 @@ Nếu người dùng không nêu tab, HỎI họ muốn cập nhật tab nào tr
      kiểm tra trang chính thức" kèm link, không đoán số.
    - Giữ nguyên cấu trúc, các tiêu đề, và các marker sơ đồ dạng `::diagram:...::`
      (đừng xoá). Giữ văn phong đời thường cho người non-tech, không dùng emoji/icon.
+   - Tab Claude có các khối bài học (```bai-hoc, ```thu-ngay, ```trac-nghiem,
+     ```soan-prompt, ```thuc-hanh, ```lo-trinh): giữ nguyên, KHÔNG đổi `id:`. Nếu sửa thông tin
+     trong một bài (giá, model, hạn mức…) thì sửa luôn dòng `nho:` và câu hỏi trắc nghiệm của bài đó
+     cho khớp. Cú pháp xem CLAUDE.md trong repo.
    - Phần chính thống ghi rõ nguồn; phần cộng đồng phải ghi rõ "kinh nghiệm cộng đồng,
      không phải tài liệu chính thống".
    - Cập nhật dòng **"Cập nhật lần cuối: <ngày hôm nay>"** ở đầu file.
