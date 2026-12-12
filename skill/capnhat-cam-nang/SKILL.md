@@ -100,6 +100,8 @@ Nếu người dùng không nêu tab, HỎI họ muốn cập nhật tab nào tr
 
 ## Lưu ý
 
+- Tab **Học liệu** (`hoc-lieu.md`) là kho cá nhân, KHÔNG cập nhật bằng skill này; dùng `/them-bookmark`.
+
 - Web app tự đọc các file .md, không cần build. Chỉ cần sửa file .md và push là xong.
 - Không đụng tới `index.html` trừ khi người dùng muốn đổi giao diện.
 - Đây là bản sống chính; Google Doc gốc chỉ là bản lưu, không cần cập nhật theo.

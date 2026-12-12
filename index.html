@@ -236,6 +236,25 @@
   .flash .def{font-size:1.02rem;line-height:1.55;max-width:520px}
   .flash .hint2{font-size:.8rem;color:var(--muted)}
 
+  /* bookmark (tab Học liệu) */
+  .bm-card{border-left:4px solid var(--accent-2)}
+  .pill.tag{background:var(--surface-2);color:var(--fg);border:1px solid var(--line)}
+  ul.bm-points{margin:6px 0 4px;padding-left:20px}
+  .pb-grid input{width:100%;margin-top:4px;border:1px solid var(--line);background:var(--surface-2);color:var(--fg);
+    border-radius:9px;padding:8px 10px;font:inherit;font-size:.88rem;box-sizing:border-box}
+  .pb-grid input:focus{outline:none;border-color:var(--accent)}
+  ul.bm-quick-list{list-style:none;padding:0;margin:10px 0 0}
+  ul.bm-quick-list li{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin:6px 0;background:var(--surface-2)}
+  ul.bm-quick-list a{font-weight:600;word-break:break-all}
+  .bm-q-meta{font-size:.8rem;color:var(--muted)}
+  .bm-q-why{flex-basis:100%;font-size:.88rem}
+  .bm-x{margin-left:auto;padding:3px 9px;font-size:.78rem}
+  .bm-find-label{margin-top:16px!important;color:var(--accent)!important}
+  .bm-find{width:100%;box-sizing:border-box;border:1px solid var(--line);background:var(--surface);color:var(--fg);border-radius:9px;padding:8px 10px;font:inherit;font-size:.9rem}
+  .bm-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+  .chip{padding:4px 10px;font-size:.8rem}
+  .chip.on{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+
   @media (max-width:880px){
     aside.toc{position:fixed;left:0;right:0;top:0;bottom:0;width:auto;max-height:none;z-index:40;
       background:var(--bg);padding:max(16px,env(safe-area-inset-left,0px));padding-top:16px;display:none;
@@ -270,7 +289,7 @@
     <ul id="tocList"></ul>
   </aside>
   <main>
-    <p class="hint">Mới: tab Claude có <strong>lộ trình học</strong> với bài tập và câu hỏi tự kiểm tra; tiến độ lưu ngay trên trình duyệt của bạn. Mẹo: nhấn <strong>Ctrl/Cmd + F</strong> để tìm nhanh trong trang. Các tab cập nhật riêng bằng lệnh <code>/capnhat-cam-nang</code>.</p>
+    <p class="hint">Mới: tab Claude có <strong>lộ trình học</strong> với bài tập và câu hỏi tự kiểm tra; tiến độ lưu ngay trên trình duyệt của bạn. Mẹo: nhấn <strong>Ctrl/Cmd + F</strong> để tìm nhanh trong trang. Tab <strong>Học liệu</strong> gom các buổi học đã dự và bookmark hay từ internet. Các tab cập nhật riêng bằng lệnh <code>/capnhat-cam-nang</code>.</p>
     <article id="content" aria-live="polite"></article>
   </main>
 </div>
@@ -281,6 +300,7 @@ const TABS=[
   {id:"ai",label:"AI · Agent · Tin tức",file:"ai-agent.md"},
   {id:"codex",label:"Codex",file:"codex.md"},
   {id:"antigravity",label:"Antigravity",file:"antigravity.md"},
+  {id:"hoc-lieu",label:"Học liệu",file:"hoc-lieu.md"},
 ];
 
 const DIAGRAMS={
@@ -603,7 +623,7 @@ const capLabel=c=>/^\d+$/.test(c)?"Cấp "+c:"Ôn tập";
 const capOrder=c=>/^\d+$/.test(c)?+c:99;
 
 function renderBlocks(){
-  LESSONS=[];PRACTICES=[];EXTRAS=[];let cur=null;const later=[];
+  LESSONS=[];PRACTICES=[];EXTRAS=[];BMS.length=0;let cur=null;const later=[];
   content.querySelectorAll("pre > code[class*='language-']").forEach(code=>{
     const kind=(code.className.match(/language-([\w-]+)/)||[])[1];
     const txt=code.textContent.replace(/\s+$/,"");const pre=code.parentElement;let node=null;
@@ -614,6 +634,8 @@ function renderBlocks(){
     else if(kind==="thuc-hanh")node=mkPractice(txt);
     else if(kind==="the-on")node=mkCards(txt);
     else if(kind==="lo-trinh"){node=el("div","roadmap");later.push([node,txt]);}
+    else if(kind==="bookmark")node=mkBookmark(txt,pre);
+    else if(kind==="bookmark-nhanh")node=mkQuickSave();
     if(node)pre.replaceWith(node);
   });
   const N={};LESSONS.forEach(l=>{N[l.cap]=(N[l.cap]||0)+1;l.n=N[l.cap];});
@@ -626,7 +648,7 @@ function mkLesson(txt,pre){
   const o=kv(txt);const head=pre.previousElementSibling;
   if(!o.id||!head||!/^H[23]$/.test(head.tagName))return null;
   const box=el("div","lesson-head");const meta=el("div","lesson-meta");
-  const num=el("span","pill","");meta.append(el("span","pill",esc(capLabel(o.cap||"1"))),num);
+  const num=el("span","pill","");meta.append(el("span","pill",esc(o.nhan||capLabel(o.cap||"1"))),num);
   if(o["thoi-gian"])meta.appendChild(el("span","",esc(o["thoi-gian"])));
   const st=el("span","pill ok","Đã học ✓");st.hidden=true;meta.appendChild(st);box.appendChild(meta);
   if(o.nho){box.appendChild(el("p","quick-label","Nhớ trong 30 giây"));box.appendChild(el("p","quick-text",inl(o.nho)));}
@@ -764,7 +786,7 @@ function mkCards(txt){
   bNo.onclick=()=>{const c=queue.shift();P.the[c[0]]={b:0,d:today()};saveP();queue.push(c);show();updateProgress();};
   bMore.onclick=()=>{fill(true);show();};
   fill(false);show();
-  EXTRAS.push({id,cap:"on",title:"40 thẻ thuật ngữ (đã thuộc hết thì tích)",box,done:()=>learned()===cards.length});
+  EXTRAS.push({id,cap:"on",title:cards.length+" thẻ thuật ngữ (đã thuộc hết thì tích)",box,done:()=>learned()===cards.length});
   return box;
 }
 function mkRoadmap(node,txt){
@@ -792,6 +814,74 @@ function mkRoadmap(node,txt){
     node.appendChild(card);
   });
 }
+// ===== Bookmark (tab Học liệu) =====
+const safeUrl=u=>/^https?:\/\//i.test(u||"")?u:"";
+const BMS=[];
+function mkBookmark(txt,pre){
+  const o=kv(txt);const pts=txt.split("\n").filter(l=>/^- /.test(l)).map(l=>l.slice(2));
+  const head=pre.previousElementSibling&&/^H[23]$/.test(pre.previousElementSibling.tagName)?pre.previousElementSibling:null;
+  const box=el("div","box bm-card");
+  const tags=(o["chu-de"]||"").split(",").map(s=>s.trim()).filter(Boolean);
+  const meta=el("div","lesson-meta");meta.appendChild(el("span","pill","Bookmark"));
+  tags.forEach(t=>meta.appendChild(el("span","pill tag",esc(t))));
+  if(o.nguon)meta.appendChild(el("span","",esc(o.nguon)));
+  if(o["ngay-luu"])meta.appendChild(el("span","","Lưu ngày "+esc(o["ngay-luu"])));
+  box.appendChild(meta);
+  if(o["vi-sao"])box.appendChild(el("p","box-desc","<strong>Vì sao hay:</strong> "+inl(o["vi-sao"])));
+  if(pts.length){const ul=el("ul","bm-points");pts.forEach(p=>ul.appendChild(el("li","",inl(p))));box.appendChild(ul);}
+  const u=safeUrl(o.link);
+  if(u){const act=el("div","box-actions");const a=el("a","btn","Mở bài gốc ↗");a.href=u;a.target="_blank";a.rel="noopener noreferrer";act.appendChild(a);box.appendChild(act);}
+  BMS.push({box,head,tags,text:((head?head.textContent:"")+" "+txt).toLowerCase()});
+  return box;
+}
+const QKEY="camnang-bookmark-nhanh";
+function mkQuickSave(){
+  let list=[];try{list=JSON.parse(localStorage.getItem(QKEY)||"[]");}catch(e){}
+  const save=()=>{try{localStorage.setItem(QKEY,JSON.stringify(list));}catch(e){}};
+  const box=el("div","box quick-bm");
+  box.appendChild(el("p","box-label","Lưu nhanh bookmark"));
+  box.appendChild(el("p","box-desc","Dán link và ghi một câu vì sao hay. Bookmark lưu nhanh chỉ nằm trong trình duyệt này. Muốn đưa lên trang cho máy nào cũng thấy thì bấm \"Chép để gửi Claude\"."));
+  const grid=el("div","pb-grid");
+  const fld=(lab,ph,tag)=>{const L=el("label","",esc(lab));const i=document.createElement(tag||"input");i.placeholder=ph;L.appendChild(i);grid.appendChild(L);return i;};
+  const fLink=fld("Link (bắt buộc)","https://…"),fTitle=fld("Tiêu đề","Tên bài, video…"),fTag=fld("Chủ đề","vd: SEO, Prompt"),fWhy=fld("Vì sao hay","Một câu ngắn","textarea");
+  box.appendChild(grid);
+  const msg=el("p","quiz-score","");
+  const act=el("div","box-actions");
+  const bSave=el("button","btn primary","Lưu bookmark"),bCopy=el("button","btn","Chép để gửi Claude"),bClear=el("button","btn","Xoá các mục lưu nhanh");
+  [bSave,bCopy,bClear].forEach(b=>b.type="button");act.append(bSave,bCopy,bClear);box.append(act,msg);
+  const ul=el("ul","bm-quick-list");box.appendChild(ul);
+  const find=el("input","bm-find");find.placeholder="Tìm trong bookmark (tên, chủ đề, nội dung)…";
+  const chips=el("div","bm-chips");
+  box.append(el("p","box-label bm-find-label","Tìm bookmark"),find,chips);
+  function draw(){
+    ul.innerHTML="";
+    list.forEach((b,i)=>{const li=el("li","");const u=safeUrl(b.link);
+      const a=el("a","",esc(b.title||b.link));if(u){a.href=u;a.target="_blank";a.rel="noopener noreferrer";}
+      li.appendChild(a);
+      li.appendChild(el("span","bm-q-meta",esc([b.tag,b.ngay].filter(Boolean).join(" · "))));
+      if(b.why)li.appendChild(el("span","bm-q-why",esc(b.why)));
+      const x=el("button","btn bm-x","Xoá");x.type="button";x.onclick=()=>{list.splice(i,1);save();draw();};li.appendChild(x);
+      ul.appendChild(li);});
+    bCopy.hidden=bClear.hidden=!list.length;
+    msg.textContent=list.length?"Đang có "+list.length+" bookmark lưu nhanh, chưa đưa lên trang.":"";
+  }
+  bSave.onclick=()=>{const link=fLink.value.trim();
+    if(!safeUrl(link)){msg.textContent="Link phải bắt đầu bằng http:// hoặc https://";return;}
+    const d=new Date();list.unshift({link,title:fTitle.value.trim(),tag:fTag.value.trim(),why:fWhy.value.trim(),ngay:d.getDate()+"/"+(d.getMonth()+1)+"/"+d.getFullYear()});
+    save();fLink.value=fTitle.value=fTag.value=fWhy.value="";draw();};
+  bCopy.onclick=()=>{const t="/them-bookmark\n"+list.map(b=>"- "+[b.link,b.title,b.tag,b.why].map(s=>(s||"").replace(/\|/g,"/")).join(" | ")).join("\n");copyText(t,bCopy);};
+  bClear.onclick=()=>{if(confirm("Xoá "+list.length+" bookmark lưu nhanh khỏi trình duyệt này? Bookmark đã đưa lên trang không bị ảnh hưởng.")){list=[];save();draw();}};
+  let tagOn="";
+  function filt(){const q=find.value.trim().toLowerCase();
+    BMS.forEach(b=>{const show=(!q||b.text.includes(q))&&(!tagOn||b.tags.includes(tagOn));b.box.hidden=!show;if(b.head)b.head.hidden=!show;});}
+  find.oninput=filt;
+  setTimeout(()=>{const all=[...new Set(BMS.flatMap(b=>b.tags))].sort();
+    if(!all.length){chips.hidden=true;return;}
+    const mk=(t,lab)=>{const c=el("button","btn chip",esc(lab));c.type="button";c.onclick=()=>{tagOn=t;[...chips.children].forEach(x=>x.classList.toggle("on",x===c));filt();};return c;};
+    const a=mk("","Tất cả");a.classList.add("on");chips.appendChild(a);all.forEach(t=>chips.appendChild(mk(t,t)));},0);
+  draw();return box;
+}
+
 function updateProgress(){
   const caps={};
   LESSONS.forEach(l=>{const d=!!P.bai[l.id];const c=caps[l.cap]=caps[l.cap]||{d:0,t:0};c.t++;if(d)c.d++;

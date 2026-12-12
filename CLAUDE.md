@@ -1,9 +1,9 @@
 # Repo: cam-nang-ai
 
-Web app tĩnh 4 tab cho người non-tech (Claude, AI/Agent/Tin tức, Codex, Antigravity).
+Web app tĩnh 5 tab cho người non-tech (Claude, AI/Agent/Tin tức, Codex, Antigravity, Học liệu).
 
 - `index.html`: khung, tự fetch các file nội dung .md và render bằng marked (CDN).
-- Nội dung mỗi tab: `tab-claude.md`, `ai-agent.md`, `codex.md`, `antigravity.md`.
+- Nội dung mỗi tab: `tab-claude.md`, `ai-agent.md`, `codex.md`, `antigravity.md`, `hoc-lieu.md`.
   KHÔNG đặt tên file là `claude.md` vì trên macOS trùng với `CLAUDE.md`.
 - Sơ đồ: marker `::diagram:TÊN::` trong file .md, index.html thay bằng SVG.
 - Deploy: GitHub Pages (main/root) -> https://luonghongphu.github.io/cam-nang-ai/
@@ -23,3 +23,12 @@ Viết trong .md bằng khối code có tên; index.html tự biến thành giao
 - `cap: on` = nhóm Ôn tập; ```thuc-hanh``` có thể thêm `nhan:` để đổi nhãn (vd "Thử thách 7 ngày").
 - Sơ đồ mới: `token` (kéo thả), `context`, `modelpick`, `limit`, `pms`, `mcpflow`, `deploy`, `scriptai`, `folders`.
 Khi cập nhật nội dung: giữ nguyên các khối này; nếu sửa thông tin trong bài thì sửa luôn tóm tắt/câu hỏi cho khớp.
+
+## Tab Học liệu (`hoc-lieu.md`, từ 13/12/2026)
+Kho học liệu cá nhân: Phần A = buổi học đã dự (bài học dạng `bai-hoc` với `cap: hl`, `id:` bắt đầu `hl-`),
+Phần B = bookmark từ internet. Thêm/sửa bằng skill `skill/them-bookmark` (lệnh /them-bookmark), KHÔNG dùng /capnhat-cam-nang.
+- `bai-hoc` có thêm `nhan:` (tuỳ chọn) để đổi nhãn cấp, vd `nhan: Buổi học 10/12`.
+- ```bookmark``` ngay dưới tiêu đề ###: `link:`, `nguon:`, `ngay-luu:`, `chu-de:` (phân cách dấu phẩy), `vi-sao:`, rồi các ý `- ...`.
+- ```bookmark-nhanh``` (khối rỗng): ô lưu nhanh bookmark vào localStorage (`camnang-bookmark-nhanh`),
+  nút "Chép để gửi Claude" (dòng `- link | tiêu đề | chủ đề | vì sao`), ô tìm + lọc theo chủ đề cho các khối bookmark.
+- Trang công khai: không đưa thông tin nội bộ công ty, tên khách, số liệu nội bộ, link Drive riêng.
