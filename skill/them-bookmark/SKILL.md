@@ -17,20 +17,34 @@ description: >-
 
 ## Đầu vào
 
-Phú có thể đưa vào theo 3 dạng:
+Phú có thể đưa vào theo 4 dạng:
 
 1. `/them-bookmark <link> <vì sao hay>`: một link.
-2. Một khối chép từ nút "Chép để gửi Claude" trên trang. Mỗi dòng có dạng `- link | tiêu đề | chủ đề | vì sao hay`, và các ô có thể để trống.
-3. "Thêm buổi học …" kèm tài liệu hoặc recap: viết thành bài học ở Phần A (xem mục cuối).
+2. Một khối chép từ nút "Chép để gửi Claude" trên trang. Khối này có thể gồm 2 phần:
+   - `Bookmark lưu nhanh cần đưa lên`: mỗi dòng `- link | tiêu đề | chủ đề | vì sao hay | thư mục`. Ô có thể để trống. Thư mục "Lưu nhanh" nghĩa là Phú chưa chọn, nên tự xếp vào thư mục hợp nhất.
+   - `Sửa mục đã có (theo id)`: mỗi dòng `- id: <id> | tieu-de: … | mo-ta: … | thu-muc: … | chu-de: … | an: co`. Xem mục "Sửa mục đã có" bên dưới.
+3. "Thêm buổi học …" hoặc "thêm video …" kèm tài liệu hoặc recap: viết thành một mục buổi học (xem mục cuối).
+4. "Đổi tên / chuyển thư mục / sửa mô tả mục X": sửa khối `hoc-lieu-muc` của mục đó.
 
 ## Quy trình
 
 1. **Đồng bộ repo.** Đặt `CAMNANG_DIR` vào bản sao làm việc trên máy (xem đường dẫn ở trên) rồi chạy `bash <skill>/scripts/sync.sh`.
 2. **Đọc từng link thật** bằng công cụ đọc web. Không đọc được (trang cần đăng nhập, lỗi) thì nói rõ, và chỉ lưu link kèm câu "vì sao hay" của Phú, ghi `nguon: … · chưa đọc được nội dung`. **Không đoán nội dung.**
-3. **Viết khối bookmark**, đặt ngay dưới khối ```` ```bookmark-nhanh ```` trong Phần B (bài mới nằm trên):
+3. **Viết một mục mới** và thêm vào **cuối file**. Thứ tự trong file không quan trọng, vì trang tự sắp theo ngày. Mỗi mục là **một tiêu đề `##` + một khối `hoc-lieu-muc`** (thẻ hiện trong thư viện), rồi đến khối `bookmark`:
 
    ````
-   ### <Tiêu đề bài (tên nguồn)>
+   ## <Tiêu đề bài (tên nguồn)>
+
+   ```hoc-lieu-muc
+   id: bm-<vài-chữ-không-dấu>   (duy nhất, KHÔNG đổi về sau)
+   loai: bookmark               (bookmark | video | tai-lieu | buoi-hoc)
+   thu-muc: <thư mục, dùng lại thư mục đã có nếu hợp: Bookmark hay, Buổi học đã dự…>
+   tieu-de: <tên hiện trên thẻ>
+   mo-ta: <1–2 câu, hiện 3 dòng trên thẻ>
+   ngay: <dd/mm/yyyy hôm nay>
+   chu-de: <2–3 nhãn, dùng lại nhãn đã có nếu hợp>
+   link: <url gốc>
+   ```
 
    ```bookmark
    link: <url gốc, bỏ đuôi utm_...>
@@ -44,6 +58,7 @@ Phú có thể đưa vào theo 3 dạng:
    ```
    ````
 
+   - Video YouTube thì đặt `loai: video`. Tài liệu PDF hay slide thì đặt `loai: tai-lieu`.
    - Tóm tắt phải ngắn hơn hẳn bài gốc và viết bằng lời của mình. Không chép nguyên đoạn, chỉ trích tối đa 1 câu dưới 15 chữ (để tôn trọng bản quyền).
    - Nguồn cộng đồng (blog cá nhân, video, mạng xã hội) thì ghi rõ "cộng đồng". Nếu bài nêu giá, giới hạn hay tính năng thì đối chiếu với trang chính thức và ghi lại kết quả đối chiếu.
    - Link đã có trong file thì không thêm lần nữa, chỉ báo cho Phú biết.
@@ -51,11 +66,21 @@ Phú có thể đưa vào theo 3 dạng:
 5. **Cập nhật dòng** `Cập nhật lần cuối: <ngày hôm nay>` ở đầu `hoc-lieu.md`.
 6. **Cho Phú xem trước:** gửi lại các khối đã viết (hoặc mở trang thử trên máy) và hỏi "Đẩy lên trang chứ?". **Chỉ đẩy khi Phú đồng ý.**
 7. **Đẩy lên:** chạy `bash <skill>/scripts/publish.sh "hoc-lieu: them bookmark <tên ngắn>"` (vẫn đặt `CAMNANG_DIR` như ở bước 1). Trang tự cập nhật sau khoảng 1–2 phút.
-8. **Báo cáo:** đã thêm những bookmark nào, mỗi cái gắn nhãn gì, kèm link `https://luonghongphu.github.io/cam-nang-ai/#hoc-lieu`. Nhắc Phú bấm "Xoá các mục lưu nhanh" trên trang cho những mục đã đưa lên.
+8. **Báo cáo:** đã thêm những bookmark nào, mỗi cái gắn nhãn gì, kèm link `https://luonghongphu.github.io/cam-nang-ai/#hoc-lieu`. Nhắc Phú xoá các mục lưu nhanh đã đưa lên: trên thẻ đó bấm ⋯ → "Xoá khỏi máy này".
 
-## Thêm một buổi học (Phần A)
+## Sửa mục đã có
 
-- Thêm vào cuối Phần A, trước phần `## Phần B`, theo khuôn của buổi học 10/12/2026: một mục `###` giới thiệu buổi học, sau đó mỗi chủ đề là một bài `### A.n.` có khối `bai-hoc`.
+- Tìm khối `hoc-lieu-muc` có đúng `id:`, rồi thay các trường được gửi (`tieu-de`, `mo-ta`, `thu-muc`, `chu-de`). Nếu đổi tên thì sửa cả tiêu đề `##` ngay trên cho khớp.
+- Nếu có `an: co`, thêm dòng `an: co` vào khối `hoc-lieu-muc` (mục bị ẩn khỏi thư viện nhưng vẫn ở trong file). Muốn bỏ ẩn thì xoá dòng đó.
+- **Không bao giờ đổi `id:`.** Tiến độ học, ghim và ghi chú trên máy Phú được lưu theo id.
+- Báo cáo xong thì nhắc Phú: trên thẻ đã sửa, bấm ⋯ → Sửa… → "Về bản gốc" để xoá bản sửa tạm trong trình duyệt. Trang mới đã có sẵn nội dung đó.
+
+## Thêm một buổi học hoặc video bài giảng
+
+- Thêm vào cuối file, theo khuôn của buổi học 10/12/2026:
+  - Một tiêu đề `## Buổi …` cùng khối `hoc-lieu-muc` (`loai: buoi-hoc` hoặc `video`, `thu-muc: Buổi học đã dự`).
+  - Sau đó mỗi chủ đề là một bài `###` có khối `bai-hoc`. Đánh số bài theo buổi: buổi thứ 2 dùng B.1, B.2…; buổi thứ 3 dùng C.1…
+  - Trong một mục **không dùng tiêu đề `##` nào khác**, vì mỗi `##` mở ra một mục mới.
   - Khối `bai-hoc` gồm: `id:` duy nhất bắt đầu bằng `hl-`, `cap: hl`, `nhan: Buổi học dd/mm`, `thoi-gian:` và `nho:`.
   - Mỗi bài có thêm `thu-ngay` và `trac-nghiem`. Cuối buổi học có bảng kiểm chứng (Đúng / Đã cũ / Sai / Chưa kiểm chứng được, kèm link nguồn).
 - **Bắt buộc lọc nội bộ** như bước 4. Không ghi tên người dạy hay tên công ty nếu Phú chưa đồng ý.

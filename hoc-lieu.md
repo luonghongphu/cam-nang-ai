@@ -2,18 +2,34 @@
 
 Cập nhật lần cuối: 13/12/2026
 
-Đây là kho học liệu cá nhân, gồm hai nguồn:
+Đây là thư viện học liệu cá nhân. Mỗi thẻ là một mục:
 
-- **Phần A – Buổi học đã dự:** tóm tắt những buổi training mình đã tham gia, viết lại thành bài học có phần "Thử ngay" và câu hỏi tự kiểm tra. Mỗi ý quan trọng đều được đối chiếu với nguồn chính thống.
-- **Phần B – Bookmark hay từ internet:** bài viết, tài liệu và video hay mình gặp. Mỗi bookmark có tóm tắt 3–5 ý, nhãn chủ đề và link gốc.
+- **Buổi học đã dự:** tóm tắt những buổi training mình đã tham gia, viết lại thành bài học có phần "Thử ngay" và câu hỏi tự kiểm tra. Mỗi ý quan trọng đều được đối chiếu với nguồn chính thống.
+- **Bookmark, video, tài liệu hay:** mỗi mục có tóm tắt 3–5 ý, nhãn chủ đề và link gốc.
+
+Có hai cách thêm học liệu:
+
+- **Lưu nhanh ngay trên trang:** bấm "+ Thêm học liệu", dán link. Mục lưu nhanh chỉ nằm trong trình duyệt đang dùng.
+- **Đưa lên trang chính thức:** bấm "Chép để gửi Claude" rồi dán vào Claude Code (hoặc gõ `/them-bookmark <link> <vì sao hay>`). Claude đọc bài, tóm tắt, gắn nhãn, cho xem trước rồi mới đưa lên. Tên, mô tả, thư mục bạn sửa trên thẻ cũng được đưa lên theo cách này.
 
 > Thông tin nội bộ của công ty (tên công cụ nội bộ, số liệu khảo sát, dữ liệu khách hàng) **không đưa lên đây**. Trang này chỉ giữ phần kiến thức chung.
 
 Bài học ở đây dùng chung cách đánh dấu tiến độ với tab Claude, và tiến độ được lưu ngay trên trình duyệt của bạn. Kiến thức nền nằm ở [tab Claude](#claude).
 
-## Phần A: Buổi học đã dự
+```bookmark-nhanh
+```
 
-### Buổi training "Dùng AI giỏi cho việc hằng ngày" (10/12/2026)
+## Buổi training "Dùng AI giỏi cho việc hằng ngày" (10/12/2026)
+
+```hoc-lieu-muc
+id: buoi-2026-12-10
+loai: buoi-hoc
+thu-muc: Buổi học đã dự
+tieu-de: Dùng AI giỏi cho việc hằng ngày
+mo-ta: Buổi training 90 phút về cách giao việc cho AI cho ổn định: chỉnh "harness" quanh AI, chặn bịa số liệu, đóng gói thư mục dự án và CLAUDE.md, giao việc đếm được cho script.
+ngay: 10/12/2026
+chu-de: Harness, Prompt, CLAUDE.md
+```
 
 Đây là buổi training nội bộ dài 90 phút, nói về cách giao việc cho AI sao cho ổn định. Ý xuyên suốt buổi học: **AI làm dở thường không phải vì AI kém, mà vì môi trường quanh AI chưa được chỉnh.** Buổi học chia việc giao cho AI thành 3 mức:
 
@@ -361,17 +377,18 @@ mo-ta: Chọn khách đang chạy nhiều bài nhất. Mỗi ngày làm một b�
 - Cuối tuần: lỗi nào đã ghi 2 lần trở lên thì nhờ Claude Code biến thành hook (bài A.2).
 ```
 
-## Phần B: Bookmark hay từ internet
+## Effective context engineering for AI agents (Anthropic)
 
-Có hai cách thêm bookmark:
-
-- **Lưu nhanh ngay trên trang:** dán link vào ô bên dưới. Bookmark chỉ lưu trong trình duyệt đang dùng, đổi máy sẽ không thấy.
-- **Đưa lên trang chính thức:** bấm "Chép để gửi Claude", rồi dán vào Claude Code (hoặc gõ `/them-bookmark <link> <vì sao hay>`). Claude sẽ đọc bài, tóm tắt 3–5 ý, gắn nhãn chủ đề, ghi nguồn rồi đưa lên trang. Sau đó máy nào cũng thấy.
-
-```bookmark-nhanh
+```hoc-lieu-muc
+id: bm-context-engineering
+loai: bookmark
+thu-muc: Bookmark hay
+tieu-de: Effective context engineering for AI agents (Anthropic)
+mo-ta: Bối cảnh là tài nguyên có hạn: càng nhồi nhiều chữ AI càng nhớ kém. Bài gốc của Anthropic về cách đưa ít mà đúng.
+ngay: 13/12/2026
+chu-de: Context, Agent
+link: https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents
 ```
-
-### Effective context engineering for AI agents (Anthropic)
 
 ```bookmark
 link: https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents
@@ -384,7 +401,18 @@ vi-sao: Giải thích gốc rễ của chuyện "đưa thừa tài liệu thì A
 - Nên đưa ít mà đúng: tài liệu vừa đủ, hướng dẫn rõ, công cụ không chồng chéo nhau.
 ```
 
-### Effective harnesses for long-running agents (Anthropic)
+## Effective harnesses for long-running agents (Anthropic)
+
+```hoc-lieu-muc
+id: bm-harness-agents
+loai: bookmark
+thu-muc: Bookmark hay
+tieu-de: Effective harnesses for long-running agents (Anthropic)
+mo-ta: Nguồn chính thống của chữ "harness": cách Anthropic dựng khung cho agent chạy dài qua nhiều phiên.
+ngay: 13/12/2026
+chu-de: Agent, Harness
+link: https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents
+```
 
 ```bookmark
 link: https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents
@@ -397,7 +425,18 @@ vi-sao: Nguồn chính thống của chữ "harness" dùng trong buổi học.
 - Agent ghi tiến độ ra file để phiên sau đọc lại, giống ý "ghi vào context file" ở bài A.4.
 ```
 
-### Quản lý CLAUDE.md (tài liệu Claude Code)
+## Quản lý CLAUDE.md (tài liệu Claude Code)
+
+```hoc-lieu-muc
+id: bm-claude-md
+loai: bookmark
+thu-muc: Bookmark hay
+tieu-de: Quản lý CLAUDE.md (tài liệu Claude Code)
+mo-ta: Trang gốc về cách viết CLAUDE.md: dưới 200 dòng, luật cụ thể, việc bắt buộc thì dùng hook.
+ngay: 13/12/2026
+chu-de: Claude Code, CLAUDE.md
+link: https://code.claude.com/docs/en/memory
+```
 
 ```bookmark
 link: https://code.claude.com/docs/en/memory

@@ -24,11 +24,16 @@ Viết trong .md bằng khối code có tên; index.html tự biến thành giao
 - Sơ đồ mới: `token` (kéo thả), `context`, `modelpick`, `limit`, `pms`, `mcpflow`, `deploy`, `scriptai`, `folders`.
 Khi cập nhật nội dung: giữ nguyên các khối này; nếu sửa thông tin trong bài thì sửa luôn tóm tắt/câu hỏi cho khớp.
 
-## Tab Học liệu (`hoc-lieu.md`, từ 13/12/2026)
-Kho học liệu cá nhân: Phần A = buổi học đã dự (bài học dạng `bai-hoc` với `cap: hl`, `id:` bắt đầu `hl-`),
-Phần B = bookmark từ internet. Thêm/sửa bằng skill `skill/them-bookmark` (lệnh /them-bookmark), KHÔNG dùng /capnhat-cam-nang.
-- `bai-hoc` có thêm `nhan:` (tuỳ chọn) để đổi nhãn cấp, vd `nhan: Buổi học 10/12`.
-- ```bookmark``` ngay dưới tiêu đề ###: `link:`, `nguon:`, `ngay-luu:`, `chu-de:` (phân cách dấu phẩy), `vi-sao:`, rồi các ý `- ...`.
-- ```bookmark-nhanh``` (khối rỗng): ô lưu nhanh bookmark vào localStorage (`camnang-bookmark-nhanh`),
-  nút "Chép để gửi Claude" (dòng `- link | tiêu đề | chủ đề | vì sao`), ô tìm + lọc theo chủ đề cho các khối bookmark.
+## Tab Học liệu (`hoc-lieu.md`, dạng thư viện thẻ từ 13/12/2026)
+Thư viện học liệu cá nhân. Thêm/sửa bằng skill `skill/them-bookmark` (lệnh /them-bookmark), KHÔNG dùng /capnhat-cam-nang.
+- **Mỗi mục = một tiêu đề `##` + một khối ```hoc-lieu-muc```** ngay dưới (`id`, `loai` buoi-hoc|video|bookmark|tai-lieu,
+  `thu-muc`, `tieu-de`, `mo-ta`, `ngay` dd/mm/yyyy, `chu-de`, `link`, tuỳ chọn `an: co`). Có khối này thì trang hiện dạng
+  thư viện: thanh thư mục, tìm kiếm, sắp xếp, lọc chủ đề, thẻ; bấm thẻ mở trang chi tiết (`#hoc-lieu::m-<id>`).
+  Mọi thứ trước `##` đầu tiên nằm trong "Về trang này". Không đổi `id:` (tiến độ, ghim, ghi chú lưu theo id).
+- Bài học của buổi học: `bai-hoc` với `cap: hl`, `id:` bắt đầu `hl-`, có thêm `nhan:` (vd `nhan: Buổi học 10/12`).
+  Trong một mục chỉ dùng `###` trở xuống.
+- ```bookmark``` trong mục: `link:`, `nguon:`, `ngay-luu:`, `chu-de:`, `vi-sao:`, rồi các ý `- ...`.
+- ```bookmark-nhanh``` (khối rỗng, đặt trước `##` đầu tiên): form "+ Thêm học liệu" lưu vào localStorage (`camnang-bookmark-nhanh`).
+- Sửa trên trang (tên, mô tả, thư mục, chủ đề, ẩn, ghim, đã đọc, ghi chú) lưu ở localStorage `camnang-hoclieu-sua`;
+  nút "Chép để gửi Claude" xuất `/them-bookmark` gồm dòng `- id: … | tieu-de: …` và bookmark lưu nhanh `- link | tiêu đề | chủ đề | vì sao | thư mục`.
 - Trang công khai: không đưa thông tin nội bộ công ty, tên khách, số liệu nội bộ, link Drive riêng.
