@@ -227,6 +227,14 @@
   .dgm .fade{opacity:.55}
   .dgm .ta{fill:var(--accent);font-family:Inter,sans-serif;font-size:12px;font-weight:700}
   .dgm .bg{fill:var(--good);opacity:.85}
+  .dgm .ng{fill:var(--good-soft);stroke:var(--good);stroke-width:1.5}
+  /* thẻ ôn */
+  .flash{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;width:100%;min-height:160px;
+    border:1px solid var(--line);border-radius:14px;background:var(--surface-2);color:var(--fg);cursor:pointer;font:inherit;padding:18px;text-align:center}
+  .flash:hover{border-color:var(--accent)}
+  .flash .term{font-family:"Space Grotesk",sans-serif;font-size:1.5rem;font-weight:700}
+  .flash .def{font-size:1.02rem;line-height:1.55;max-width:520px}
+  .flash .hint2{font-size:.8rem;color:var(--muted)}
 
   @media (max-width:880px){
     aside.toc{position:fixed;left:0;right:0;top:0;bottom:0;width:auto;max-height:none;z-index:40;
@@ -424,6 +432,64 @@ pms:`<figure class="diagram"><div class="dgm-wrap"><svg class="dgm" viewBox="0 0
 <text class="tm" x="506" y="176">Ví dụ: báo cáo SEO tuần</text><text class="tm" x="506" y="196">theo đúng mẫu 5 mục</text>
 </svg></div><figcaption>Mẹo nhớ: Memory trả lời "tôi là ai", Project trả lời "đang làm cho ai", Skill trả lời "làm việc này thế nào". Skill học ở Cấp 2 (Phần 8).</figcaption></figure>`,
 
+mcpflow:`<figure class="diagram"><div class="dgm-wrap"><svg class="dgm" viewBox="0 0 720 200" role="img" aria-label="Luồng một yêu cầu qua MCP sáu bước">
+<defs><marker id="ah6" markerWidth="10" markerHeight="10" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6" fill="none" stroke="var(--muted)" stroke-width="1.6"/></marker></defs>
+<rect class="n" x="10" y="60" width="110" height="80" rx="12"/><text class="t" x="65" y="96" text-anchor="middle">Bạn</text><text class="tm" x="65" y="116" text-anchor="middle">người hỏi</text>
+<rect class="na" x="210" y="60" width="120" height="80" rx="12"/><text class="t" x="270" y="96" text-anchor="middle">Claude</text><text class="tm" x="270" y="116" text-anchor="middle">MCP client</text>
+<rect class="n" x="420" y="60" width="150" height="80" rx="12"/><text class="t" x="495" y="96" text-anchor="middle">MCP server</text><text class="tm" x="495" y="116" text-anchor="middle">của Gmail</text>
+<rect class="n" x="636" y="60" width="76" height="80" rx="12"/><text class="t" x="674" y="96" text-anchor="middle">Gmail</text><text class="tm" x="674" y="116" text-anchor="middle">dữ liệu</text>
+<line class="ar" x1="120" y1="84" x2="206" y2="84" marker-end="url(#ah6)"/><text class="ta" x="165" y="44" text-anchor="middle">1 · Hỏi</text>
+<line class="ar" x1="330" y1="84" x2="416" y2="84" marker-end="url(#ah6)"/><text class="ta" x="375" y="44" text-anchor="middle">2 · Gọi công cụ</text>
+<line class="ar" x1="570" y1="84" x2="632" y2="84" marker-end="url(#ah6)"/><text class="ta" x="603" y="28" text-anchor="middle">3 · Lấy dữ liệu</text>
+<line class="ar" x1="636" y1="118" x2="574" y2="118" marker-end="url(#ah6)"/><text class="tm" x="603" y="178" text-anchor="middle">4 · Trả dữ liệu</text>
+<line class="ar" x1="420" y1="118" x2="334" y2="118" marker-end="url(#ah6)"/><text class="tm" x="375" y="162" text-anchor="middle">5 · Gửi kết quả</text>
+<line class="ar" x1="210" y1="118" x2="124" y2="118" marker-end="url(#ah6)"/><text class="tm" x="165" y="162" text-anchor="middle">6 · Trả lời bạn</text>
+</svg></div><figcaption>Bước 1–3 là chiều đi (chữ màu, phía trên), bước 4–6 là chiều về (phía dưới). Claude không cầm mật khẩu Gmail: MCP server lấy dữ liệu bằng quyền bạn đã cấp.</figcaption></figure>`,
+
+deploy:`<figure class="diagram"><div class="dgm-wrap"><svg class="dgm" viewBox="0 0 720 250" role="img" aria-label="Năm chặng từ ý tưởng đến website có tên miền">
+<defs><marker id="ah7" markerWidth="10" markerHeight="10" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6" fill="none" stroke="var(--muted)" stroke-width="1.6"/></marker></defs>
+<rect class="n" x="5" y="24" width="126" height="70" rx="12"/><text class="t" x="68" y="54" text-anchor="middle">1 · Ý tưởng</text><text class="tm" x="68" y="74" text-anchor="middle">kể Claude Code</text>
+<rect class="n" x="151" y="24" width="126" height="70" rx="12"/><text class="t" x="214" y="54" text-anchor="middle">2 · Xem thử</text><text class="tm" x="214" y="74" text-anchor="middle">localhost, trên máy</text>
+<rect class="na" x="297" y="24" width="126" height="70" rx="12"/><text class="t" x="360" y="54" text-anchor="middle">3 · GitHub</text><text class="tm" x="360" y="74" text-anchor="middle">lưu code (repo)</text>
+<rect class="n" x="443" y="24" width="126" height="70" rx="12"/><text class="t" x="506" y="54" text-anchor="middle">4 · Cloudflare</text><text class="tm" x="506" y="74" text-anchor="middle">hoặc Vercel</text>
+<rect class="n" x="589" y="24" width="126" height="70" rx="12"/><text class="t" x="652" y="54" text-anchor="middle">5 · Tên miền</text><text class="tm" x="652" y="74" text-anchor="middle">gắn, bật HTTPS</text>
+<line class="ar" x1="131" y1="59" x2="148" y2="59" marker-end="url(#ah7)"/><line class="ar" x1="277" y1="59" x2="294" y2="59" marker-end="url(#ah7)"/>
+<line class="ar" x1="423" y1="59" x2="440" y2="59" marker-end="url(#ah7)"/><line class="ar" x1="569" y1="59" x2="586" y2="59" marker-end="url(#ah7)"/>
+<text class="ta" x="506" y="116" text-anchor="middle">làm tay 1 lần</text><text class="ta" x="652" y="116" text-anchor="middle">làm tay 1 lần</text>
+<rect class="na" x="120" y="168" width="400" height="62" rx="12"/><text class="t" x="320" y="194" text-anchor="middle">Vòng hằng ngày</text><text class="tm" x="320" y="214" text-anchor="middle">nhờ Claude sửa → đẩy lên GitHub → web tự cập nhật</text>
+<path class="ar" d="M214,94 L214,164" marker-end="url(#ah7)"/><path class="ar" d="M360,168 L360,98" marker-end="url(#ah7)"/>
+</svg></div><figcaption>Năm chặng từ ý tưởng đến website có tên miền. Chỉ chặng 4 và 5 phải tự bấm, và chỉ một lần; sau đó mọi thay đổi chạy theo vòng hằng ngày.</figcaption></figure>`,
+
+scriptai:`<figure class="diagram"><div class="dgm-wrap"><svg class="dgm" viewBox="0 0 720 270" role="img" aria-label="Hai câu hỏi để chia việc cho script, AI hoặc người">
+<defs><marker id="ah8" markerWidth="10" markerHeight="10" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6" fill="none" stroke="var(--muted)" stroke-width="1.6"/></marker></defs>
+<rect class="na" x="8" y="20" width="160" height="56" rx="10"/><text class="t" x="88" y="44" text-anchor="middle">Một bước</text><text class="tm" x="88" y="62" text-anchor="middle">trong quy trình</text>
+<line class="ar" x1="168" y1="48" x2="196" y2="48" marker-end="url(#ah8)"/>
+<rect class="n" x="200" y="20" width="260" height="56" rx="10"/><text class="t" x="216" y="44">Có quy tắc cố định?</text><text class="tm" x="216" y="63">đọc, lọc, tính, đổi file, gửi tin</text>
+<rect class="n" x="200" y="110" width="260" height="56" rx="10"/><text class="t" x="216" y="134">Sai thì hậu quả lớn?</text><text class="tm" x="216" y="153">gửi khách, quyết định tiền</text>
+<rect class="ng" x="510" y="20" width="200" height="56" rx="10"/><text class="t" x="610" y="44" text-anchor="middle">Script · 0 token</text><text class="tm" x="610" y="63" text-anchor="middle">chạy lại mãi miễn phí</text>
+<rect class="n" x="510" y="110" width="200" height="56" rx="10"/><text class="t" x="610" y="134" text-anchor="middle">Người duyệt</text><text class="tm" x="610" y="153" text-anchor="middle">trước khi gửi đi</text>
+<rect class="n" x="200" y="200" width="250" height="56" rx="10"/><text class="t" x="325" y="224" text-anchor="middle">AI rẻ (Haiku)</text><text class="tm" x="325" y="243" text-anchor="middle">phân loại, trích xuất</text>
+<rect class="n" x="460" y="200" width="250" height="56" rx="10"/><text class="t" x="585" y="224" text-anchor="middle">AI mạnh (Sonnet, Opus)</text><text class="tm" x="585" y="243" text-anchor="middle">nhận xét, tóm tắt, đề xuất</text>
+<line class="ar" x1="460" y1="48" x2="506" y2="48" marker-end="url(#ah8)"/><text class="ta" x="472" y="40">Có</text>
+<line class="ar" x1="460" y1="138" x2="506" y2="138" marker-end="url(#ah8)"/><text class="ta" x="472" y="130">Có</text>
+<line class="ar" x1="250" y1="76" x2="250" y2="106" marker-end="url(#ah8)"/><text class="tm" x="258" y="96">Không</text>
+<line class="ar" x1="250" y1="166" x2="250" y2="196" marker-end="url(#ah8)"/><text class="tm" x="242" y="194" text-anchor="end">Không</text>
+<path class="ar" d="M250,182 L585,182 L585,196" marker-end="url(#ah8)"/>
+</svg></div><figcaption>Hai câu hỏi phân việc. Trong một quy trình báo cáo, phần lớn các bước rơi vào ô "Script · 0 token".</figcaption></figure>`,
+
+folders:`<figure class="diagram"><div class="dgm-wrap"><svg class="dgm" viewBox="0 0 720 262" role="img" aria-label="Bản đồ thư mục và đường dẫn">
+<rect class="n" x="10" y="20" width="220" height="40" rx="9"/><text class="t" x="26" y="45">~ (thư mục của bạn)</text>
+<rect class="n" x="50" y="80" width="200" height="40" rx="9"/><text class="t" x="66" y="105">AI-Projects</text>
+<rect class="na" x="90" y="134" width="190" height="34" rx="8"/><text class="tm" x="106" y="156">loc-tu-khoa</text>
+<rect class="n" x="90" y="176" width="190" height="34" rx="8"/><text class="tm" x="106" y="198">landing-page</text>
+<rect class="n" x="90" y="218" width="190" height="34" rx="8"/><text class="tm" x="106" y="240">bao-cao-tuan</text>
+<path class="ar" d="M30,60 L30,100 L48,100"/><path class="ar" d="M70,120 L70,235 L88,235 M70,151 L88,151 M70,193 L88,193"/>
+<text class="ta" x="292" y="156">← Claude Code đang đứng ở đây</text>
+<rect class="na" x="330" y="20" width="380" height="96" rx="12"/><text class="t" x="348" y="46">Đường dẫn = địa chỉ của thư mục</text>
+<text class="tm" x="348" y="70" style="font-family:ui-monospace,Menlo,monospace">~/AI-Projects/loc-tu-khoa</text><text class="tm" x="348" y="94">tên không dấu, không khoảng trắng</text>
+<g class="fade"><rect class="n dash" x="330" y="186" width="380" height="66" rx="12"/><text class="t" x="348" y="212">Đừng mở Claude Code ở</text><text class="tm" x="348" y="234">Downloads, Desktop, thư mục giấy tờ cá nhân</text></g>
+</svg></div><figcaption>Mỗi dự án một thư mục con trong AI-Projects. Claude Code chỉ làm việc trong thư mục bạn mở nó, nên thư mục gọn thì an toàn.</figcaption></figure>`,
+
 };
 
 const cache={};
@@ -519,11 +585,11 @@ document.getElementById("tocFilter").addEventListener("input",applyFilter);
 
 // ===== Bài học, trắc nghiệm, tiến độ (cú pháp xem CLAUDE.md) =====
 const PKEY="camnang-tiendo";
-let P={bai:{},buoc:{},so:{}};
-try{const s=JSON.parse(localStorage.getItem(PKEY)||"{}");P.bai=s.bai||{};P.buoc=s.buoc||{};P.so=s.so||{};}catch(e){}
+let P={bai:{},buoc:{},so:{},the:{}};
+try{const s=JSON.parse(localStorage.getItem(PKEY)||"{}");P.bai=s.bai||{};P.buoc=s.buoc||{};P.so=s.so||{};P.the=s.the||{};}catch(e){}
 function saveP(){try{localStorage.setItem(PKEY,JSON.stringify(P));}catch(e){}}
 function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));}
-function inl(s){return esc(s).replace(/\*\*(.+?)\*\*/g,"<strong>$1</strong>");}
+function inl(s){return esc(s).replace(/\*\*(.+?)\*\*/g,"<strong>$1</strong>").replace(/`([^`]+)`/g,"<code>$1</code>");}
 function kv(t){const o={};t.split("\n").forEach(l=>{const m=l.match(/^([a-z-]+):\s*(.*)$/);if(m)o[m[1]]=m[2].trim();});return o;}
 function el(tag,cls,html){const e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;return e;}
 function copyText(t,btn){
@@ -532,10 +598,12 @@ function copyText(t,btn){
   function fallback(){const a=document.createElement("textarea");a.value=t;a.style.position="absolute";a.style.left="-9999px";document.body.appendChild(a);a.select();try{document.execCommand("copy");done();}catch(e){}a.remove();}
 }
 function openClaudeBtn(){const a=el("a","btn","Mở Claude ↗");a.href="https://claude.ai/new";a.target="_blank";a.rel="noopener noreferrer";return a;}
-let LESSONS=[],PRACTICES=[];
+let LESSONS=[],PRACTICES=[],EXTRAS=[];
+const capLabel=c=>/^\d+$/.test(c)?"Cấp "+c:"Ôn tập";
+const capOrder=c=>/^\d+$/.test(c)?+c:99;
 
 function renderBlocks(){
-  LESSONS=[];PRACTICES=[];let cur=null;const later=[];
+  LESSONS=[];PRACTICES=[];EXTRAS=[];let cur=null;const later=[];
   content.querySelectorAll("pre > code[class*='language-']").forEach(code=>{
     const kind=(code.className.match(/language-([\w-]+)/)||[])[1];
     const txt=code.textContent.replace(/\s+$/,"");const pre=code.parentElement;let node=null;
@@ -544,11 +612,13 @@ function renderBlocks(){
     else if(kind==="trac-nghiem")node=mkQuiz(txt);
     else if(kind==="soan-prompt")node=mkBuilder();
     else if(kind==="thuc-hanh")node=mkPractice(txt);
+    else if(kind==="the-on")node=mkCards(txt);
     else if(kind==="lo-trinh"){node=el("div","roadmap");later.push([node,txt]);}
     if(node)pre.replaceWith(node);
   });
   const N={};LESSONS.forEach(l=>{N[l.cap]=(N[l.cap]||0)+1;l.n=N[l.cap];});
-  LESSONS.forEach((l,i)=>{l.numEl.textContent="Bài "+l.n+"/"+N[l.cap];addDone(l,LESSONS[i+1]);});
+  const ord=LESSONS.slice().sort((a,b)=>capOrder(a.cap)-capOrder(b.cap)||a.n-b.n);
+  ord.forEach((l,i)=>{l.numEl.textContent="Bài "+l.n+"/"+N[l.cap];addDone(l,ord[i+1]);});
   later.forEach(([node,txt])=>mkRoadmap(node,txt));
 }
 
@@ -556,7 +626,7 @@ function mkLesson(txt,pre){
   const o=kv(txt);const head=pre.previousElementSibling;
   if(!o.id||!head||!/^H[23]$/.test(head.tagName))return null;
   const box=el("div","lesson-head");const meta=el("div","lesson-meta");
-  const num=el("span","pill","");meta.append(el("span","pill","Cấp "+esc(o.cap||"1")),num);
+  const num=el("span","pill","");meta.append(el("span","pill",esc(capLabel(o.cap||"1"))),num);
   if(o["thoi-gian"])meta.appendChild(el("span","",esc(o["thoi-gian"])));
   const st=el("span","pill ok","Đã học ✓");st.hidden=true;meta.appendChild(st);box.appendChild(meta);
   if(o.nho){box.appendChild(el("p","quick-label","Nhớ trong 30 giây"));box.appendChild(el("p","quick-text",inl(o.nho)));}
@@ -641,7 +711,7 @@ function mkBuilder(){
 function mkPractice(txt){
   const o=kv(txt);const id=o.id||"th";const steps=txt.split("\n").filter(l=>/^- /.test(l)).map(l=>l.slice(2));
   const box=el("div","box practice");
-  box.appendChild(el("p","box-label","Bài thực hành tổng kết"+(o.cap?" · Cấp "+esc(o.cap):"")));
+  box.appendChild(el("p","box-label",esc(o.nhan||("Bài thực hành tổng kết"+(o.cap?" · "+capLabel(o.cap):"")))));
   box.appendChild(el("p","practice-title",inl(o["tieu-de"]||"")));
   if(o["mo-ta"])box.appendChild(el("p","box-desc",inl(o["mo-ta"])));
   const cnt=el("p","quiz-score","");const meter=el("div","meter","<i></i>");
@@ -658,15 +728,52 @@ function mkPractice(txt){
     box.append(row,res);calc();
   }
   function upd(){const d=cbs.filter(c=>c.checked).length;cnt.textContent="Đã xong "+d+"/"+cbs.length+" bước";meter.firstChild.style.width=(cbs.length?Math.round(d/cbs.length*100):0)+"%";}
-  upd();PRACTICES.push({id,cap:o.cap||"1",title:o["tieu-de"]||"Bài thực hành",box,total:steps.length});return box;
+  upd();PRACTICES.push({id,cap:o.cap||"1",title:o["tieu-de"]||"Bài thực hành",label:o.nhan,box,total:steps.length});return box;
+}
+
+function mkCards(txt){
+  const cards=txt.split("\n").map(l=>l.split("|").map(x=>x.trim())).filter(a=>a[0]&&a[1]);
+  const id="the-on";const box=el("div","box cards");box.id=id;
+  box.appendChild(el("p","box-label","Ôn mỗi ngày · 5 thẻ"));
+  box.appendChild(el("p","box-desc","Đọc thuật ngữ, tự nhớ nghĩa trong đầu, rồi bấm để lật. Thẻ bạn nhớ sẽ quay lại sau 1, 2, 4, 7, 15 ngày; thẻ chưa nhớ quay lại ngay hôm nay."));
+  const stat=el("p","quiz-score","");const meter=el("div","meter","<i></i>");
+  const card=el("button","flash","");card.type="button";
+  const act=el("div","box-actions");
+  const bNo=el("button","btn","Chưa nhớ"),bYes=el("button","btn primary","Đã nhớ"),bMore=el("button","btn","Ôn thêm 5 thẻ");
+  [bNo,bYes,bMore].forEach(b=>b.type="button");act.append(bNo,bYes,bMore);box.append(stat,meter,card,act);
+  const today=()=>Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/864e5);const GAP=[0,1,2,4,7,15];
+  const st=t=>P.the[t]||null;const learned=()=>cards.filter(c=>(st(c[0])||{b:0}).b>=3).length;
+  let queue=[],flipped=false;
+  function fill(force){
+    const due=cards.filter(c=>{const s=st(c[0]);return !s||s.d<=today();});
+    let pool=due.length?due:(force?cards.slice().sort((a,b)=>st(a[0]).d-st(b[0]).d):[]);
+    queue=pool.slice(0,5);
+  }
+  function show(){
+    flipped=false;const c=queue[0];
+    const dueN=cards.filter(c=>{const s=st(c[0]);return !s||s.d<=today();}).length;
+    stat.textContent="Đã thuộc "+learned()+"/"+cards.length+" thẻ · Đến hạn hôm nay: "+dueN;
+    meter.firstChild.style.width=Math.round(learned()/cards.length*100)+"%";
+    if(!c){card.innerHTML="<span class='term'>Xong lượt hôm nay</span><span class='hint2'>Ngày mai quay lại ôn tiếp, hoặc bấm \"Ôn thêm 5 thẻ\".</span>";bNo.hidden=bYes.hidden=true;bMore.hidden=false;return;}
+    card.innerHTML="<span class='term'>"+esc(c[0])+"</span><span class='hint2'>Bấm để lật thẻ · còn "+queue.length+" thẻ trong lượt này</span>";
+    bNo.hidden=bYes.hidden=true;bMore.hidden=true;
+  }
+  card.onclick=()=>{const c=queue[0];if(!c||flipped)return;flipped=true;
+    card.innerHTML="<span class='term'>"+esc(c[0])+"</span><span class='def'>"+inl(c[1])+"</span>";bNo.hidden=bYes.hidden=false;};
+  bYes.onclick=()=>{const c=queue.shift();const s=st(c[0])||{b:0,d:0};s.b=Math.min(s.b+1,5);s.d=today()+GAP[s.b];P.the[c[0]]=s;saveP();show();updateProgress();};
+  bNo.onclick=()=>{const c=queue.shift();P.the[c[0]]={b:0,d:today()};saveP();queue.push(c);show();updateProgress();};
+  bMore.onclick=()=>{fill(true);show();};
+  fill(false);show();
+  EXTRAS.push({id,cap:"on",title:"40 thẻ thuật ngữ (đã thuộc hết thì tích)",box,done:()=>learned()===cards.length});
+  return box;
 }
 function mkRoadmap(node,txt){
   const next=el("div","rm-next");next.id="rmNext";node.appendChild(next);
   txt.split("\n").forEach(line=>{
     const [cap,title,note]=line.split("|").map(s=>(s||"").trim());if(!cap)return;
-    const ls=LESSONS.filter(l=>l.cap===cap),ps=PRACTICES.filter(p=>p.cap===cap);
-    const card=el("div","level"+(ls.length?"":" soon"));
-    card.appendChild(el("div","level-head","<span class='pill'>Cấp "+esc(cap)+"</span><span>"+inl(title)+"</span>"));
+    const ls=LESSONS.filter(l=>l.cap===cap),ps=PRACTICES.filter(p=>p.cap===cap),xs=EXTRAS.filter(x=>x.cap===cap);
+    const card=el("div","level"+(ls.length||ps.length||xs.length?"":" soon"));
+    card.appendChild(el("div","level-head","<span class='pill'>"+esc(capLabel(cap))+"</span><span>"+inl(title)+"</span>"));
     if(note)card.appendChild(el("p","level-note",inl(note)));
     if(ls.length){
       card.appendChild(el("div","rm-bar-row","<div class='meter'><i data-cap-bar='"+esc(cap)+"'></i></div><span data-cap-count='"+esc(cap)+"'></span>"));
@@ -675,6 +782,11 @@ function mkRoadmap(node,txt){
         b.onclick=()=>l.head.scrollIntoView({behavior:"smooth"});li.appendChild(b);ol.appendChild(li);});
       ps.forEach(p=>{const li=el("li","rm-item rm-prac");li.dataset.prac=p.id;const b=el("button","","<span class='ck'></span><span class='tt'><strong>Thực hành:</strong> "+esc(p.title)+"</span>");
         b.onclick=()=>p.box.scrollIntoView({behavior:"smooth",block:"start"});li.appendChild(b);ol.appendChild(li);});
+      card.appendChild(ol);
+    }else if(ps.length||xs.length){
+      const ol=el("ol","rm-list");
+      xs.forEach(x=>{const li=el("li","rm-item");li.dataset.extra=x.id;const b=el("button","","<span class='ck'></span><span class='tt'>"+esc(x.title)+"</span>");b.onclick=()=>x.box.scrollIntoView({behavior:"smooth",block:"start"});li.appendChild(b);ol.appendChild(li);});
+      ps.forEach(p=>{const li=el("li","rm-item rm-prac");li.dataset.prac=p.id;const b=el("button","","<span class='ck'></span><span class='tt'>"+esc(p.label||p.title)+"</span>");b.onclick=()=>p.box.scrollIntoView({behavior:"smooth",block:"start"});li.appendChild(b);ol.appendChild(li);});
       card.appendChild(ol);
     }
     node.appendChild(card);
@@ -691,14 +803,20 @@ function updateProgress(){
     document.querySelectorAll(".rm-item[data-prac='"+p.id+"']").forEach(li=>li.classList.toggle("done",p.total>0&&d===p.total));});
   document.querySelectorAll("[data-cap-count]").forEach(e=>{const c=caps[e.dataset.capCount];if(c)e.textContent=c.d+"/"+c.t+" bài";});
   document.querySelectorAll("[data-cap-bar]").forEach(e=>{const c=caps[e.dataset.capBar];if(c)e.style.width=Math.round(c.d/c.t*100)+"%";});
-  const pill=document.getElementById("progPill");const c1=caps["1"];
-  pill.hidden=!c1;if(c1)pill.textContent="Cấp 1: "+c1.d+"/"+c1.t;
+  EXTRAS.forEach(x=>document.querySelectorAll(".rm-item[data-extra='"+x.id+"']").forEach(li=>li.classList.toggle("done",x.done())));
+  const pill=document.getElementById("progPill");const tot=LESSONS.length,dn=LESSONS.filter(l=>P.bai[l.id]).length;
+  pill.hidden=!tot;if(tot)pill.textContent="Đã học "+dn+"/"+tot;
   const nx=document.getElementById("rmNext");
   if(nx){nx.innerHTML="";const first=LESSONS.find(l=>!P.bai[l.id]);const prac=PRACTICES.find(p=>p.done<p.total);
-    let label,target,msg;
-    if(first){msg=Object.keys(P.bai).some(k=>P.bai[k])?"Học tiếp từ chỗ bạn dừng":"Bắt đầu từ bài đầu tiên (khoảng 7 phút)";label="Bài "+first.n+": "+first.title+" →";target=first.head;}
-    else if(prac){msg="Xong hết bài học. Còn bài thực hành tổng kết";label=prac.title+" →";target=prac.box;}
-    else{msg="Bạn đã hoàn thành Cấp 1. Cấp 2 sẽ có trong đợt cập nhật tới.";}
+    let label,target=null,msg;
+    const caps2=[...new Set(LESSONS.map(l=>l.cap))].sort((a,b)=>capOrder(a)-capOrder(b));
+    for(const c of caps2){
+      const fl=LESSONS.filter(l=>l.cap===c).sort((a,b)=>a.n-b.n).find(l=>!P.bai[l.id]);
+      const fp=PRACTICES.find(p=>p.cap===c&&p.done<p.total);
+      if(fl){msg=Object.keys(P.bai).some(k=>P.bai[k])?"Học tiếp từ chỗ bạn dừng":"Bắt đầu từ bài đầu tiên (khoảng 7 phút)";label=capLabel(c)+" · Bài "+fl.n+": "+fl.title+" →";target=fl.head;break;}
+      if(fp){msg="Xong các bài "+capLabel(c)+". Còn bài thực hành tổng kết";label=fp.title+" →";target=fp.box;break;}
+    }
+    if(!target){msg="Bạn đã học xong cả 3 cấp. Mỗi ngày nhớ ôn 5 thẻ thuật ngữ nhé.";}
     nx.appendChild(el("p","",esc(msg)));
     if(target){const b=el("button","btn primary",esc(label));b.type="button";b.onclick=()=>target.scrollIntoView({behavior:"smooth",block:"start"});nx.appendChild(b);}
   }

@@ -19,5 +19,7 @@ Viết trong .md bằng khối code có tên; index.html tự biến thành giao
 - ```trac-nghiem```: `? câu hỏi`, `- đáp án sai`, `+ đáp án đúng`, `> giải thích`; cách câu bằng dòng trống.
 - ```soan-prompt``` (khung soạn prompt 6 phần), ```thuc-hanh``` (`id:`, `cap:`, `tieu-de:`, `mo-ta:`,
   `do-thoi-gian: co`, các bước `- ...`), ```lo-trinh``` (mỗi dòng `cấp | tên | ghi chú`).
-- Sơ đồ mới: `token` (kéo thả), `context`, `modelpick`, `limit`, `pms`.
+- ```the-on```: mỗi dòng `Thuật ngữ | giải thích` (thẻ ôn lặp lại ngắt quãng 1-2-4-7-15 ngày).
+- `cap: on` = nhóm Ôn tập; ```thuc-hanh``` có thể thêm `nhan:` để đổi nhãn (vd "Thử thách 7 ngày").
+- Sơ đồ mới: `token` (kéo thả), `context`, `modelpick`, `limit`, `pms`, `mcpflow`, `deploy`, `scriptai`, `folders`.
 Khi cập nhật nội dung: giữ nguyên các khối này; nếu sửa thông tin trong bài thì sửa luôn tóm tắt/câu hỏi cho khớp.
