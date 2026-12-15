@@ -77,6 +77,9 @@ Nếu người dùng không nêu tab, HỎI họ muốn cập nhật tab nào tr
    - CHỈ sửa chỗ thật sự có thay đổi, có nguồn. KHÔNG bịa. Không chắc thì ghi "cần
      kiểm tra trang chính thức" kèm link, không đoán số.
    - Giữ nguyên cấu trúc, các tiêu đề, và các marker sơ đồ dạng `::diagram:...::`
+   - Khi thêm bài hay mục mới có quy trình / vòng lặp / so sánh: thêm 1 sơ đồ bằng khối `so-do` (trang tự vẽ, cú pháp ở
+     mục "Sơ đồ minh hoạ" trong `~/.claude/skills/them-bookmark/SKILL.md` và trong `CLAUDE.md` của repo). Phú chốt
+     15/12/2026: nội dung học phải có hình minh hoạ dễ hiểu, không chỉ chữ và bảng.
      (đừng xoá). Giữ văn phong đời thường cho người non-tech, không dùng emoji/icon.
    - Tab Claude có các khối bài học (```bai-hoc, ```thu-ngay, ```trac-nghiem,
      ```soan-prompt, ```thuc-hanh, ```lo-trinh, ```the-on): giữ nguyên, KHÔNG đổi `id:`. Nếu sửa thông tin

@@ -44,6 +44,8 @@ Phú có thể đưa vào theo 4 dạng:
    ngay: <dd/mm/yyyy hôm nay>
    chu-de: <2–3 nhãn, dùng lại nhãn đã có nếu hợp>
    link: <url gốc>
+   nguon: <Tên trang/kênh> · <tên bài>   (hiện thành dòng "Nguồn tóm tắt" có link ở đầu bài)
+   anh: anh/<bia>.jpg            (tuỳ chọn: ảnh bìa thẻ; không có thì trang tự vẽ bìa)
    ```
 
    ```bookmark
@@ -58,12 +60,17 @@ Phú có thể đưa vào theo 4 dạng:
    ```
    ````
 
+   - Bài viết dài có quy trình, vòng lặp hay so sánh thì thêm 1 sơ đồ `so-do` ngay sau khối `bookmark` (cú pháp ở
+     mục "Sơ đồ minh hoạ" bên dưới). Bookmark ngắn 3–5 ý thì không bắt buộc.
+   - **Video (YouTube, Drive, file trên máy) thì dùng skill `/tom-tat-video`** — có lời thoại, ảnh bìa, sơ đồ, bài tập.
    - Video YouTube thì đặt `loai: video`. Tài liệu PDF hay slide thì đặt `loai: tai-lieu`.
    - Tóm tắt phải ngắn hơn hẳn bài gốc và viết bằng lời của mình. Không chép nguyên đoạn, chỉ trích tối đa 1 câu dưới 15 chữ (để tôn trọng bản quyền).
    - Nguồn cộng đồng (blog cá nhân, video, mạng xã hội) thì ghi rõ "cộng đồng". Nếu bài nêu giá, giới hạn hay tính năng thì đối chiếu với trang chính thức và ghi lại kết quả đối chiếu.
    - Link đã có trong file thì không thêm lần nữa, chỉ báo cho Phú biết.
 4. **Lọc thông tin nội bộ** trước khi lưu. Trang này **công khai** nên không đưa lên: tên khách hàng, số liệu nội bộ, công cụ hay tài liệu nội bộ của công ty, link Google Drive/Docs riêng, ảnh chụp màn hình nội bộ. Nếu link là tài liệu nội bộ thì không thêm, và báo cho Phú.
 5. **Cập nhật dòng** `Cập nhật lần cuối: <ngày hôm nay>` ở đầu `hoc-lieu.md`.
+5b. **Máy tự soát (bắt buộc, không tốn token):** `python3 ~/.claude/skills/tom-tat-video/scripts/kiem_tra.py "$CAMNANG_DIR" --muc <id>`.
+   Sửa hết LỖI, xem từng CẢNH BÁO. Script soát khuôn khối, id trùng, sơ đồ, ảnh, dòng nguồn, thông tin nội bộ.
 6. **Cho Phú xem trước:** gửi lại các khối đã viết (hoặc mở trang thử trên máy) và hỏi "Đẩy lên trang chứ?". **Chỉ đẩy khi Phú đồng ý.**
 7. **Đẩy lên:** chạy `bash <skill>/scripts/publish.sh "hoc-lieu: them bookmark <tên ngắn>"` (vẫn đặt `CAMNANG_DIR` như ở bước 1). Trang tự cập nhật sau khoảng 1–2 phút.
 8. **Báo cáo:** đã thêm những bookmark nào, mỗi cái gắn nhãn gì, kèm link `https://luonghongphu.github.io/cam-nang-ai/#hoc-lieu`. Nhắc Phú xoá các mục lưu nhanh đã đưa lên: trên thẻ đó bấm ⋯ → "Xoá khỏi máy này".
@@ -82,6 +89,33 @@ Phú có thể đưa vào theo 4 dạng:
   - Sau đó mỗi chủ đề là một bài `###` có khối `bai-hoc`. Đánh số bài theo buổi: buổi thứ 2 dùng B.1, B.2…; buổi thứ 3 dùng C.1…
   - Trong một mục **không dùng tiêu đề `##` nào khác**, vì mỗi `##` mở ra một mục mới.
   - Khối `bai-hoc` gồm: `id:` duy nhất bắt đầu bằng `hl-`, `cap: hl`, `nhan: Buổi học dd/mm`, `thoi-gian:` và `nho:`.
-  - Mỗi bài có thêm `thu-ngay` và `trac-nghiem`. Cuối buổi học có bảng kiểm chứng (Đúng / Đã cũ / Sai / Chưa kiểm chứng được, kèm link nguồn).
+  - Mỗi bài có thêm `thu-ngay` và `trac-nghiem`, và **ít nhất 1 sơ đồ `so-do`** (Phú chốt 15/12/2026: bài học phải có
+    hình minh hoạ dễ hiểu; bảng và ảnh chụp chỉ là phần bổ sung). `hoc-lieu-muc` của buổi có `nguon:` (buổi gì, ngày, thời lượng). Cuối buổi học có bảng kiểm chứng (Đúng / Đã cũ / Sai / Chưa kiểm chứng được, kèm link nguồn).
 - **Bắt buộc lọc nội bộ** như bước 4. Không ghi tên người dạy hay tên công ty nếu Phú chưa đồng ý.
 - **Không đổi `id:`** của bài cũ, vì tiến độ học được lưu theo id.
+
+## Sơ đồ minh hoạ (khối `so-do`, trang tự vẽ)
+
+Viết vài dòng chữ, trang tự vẽ sơ đồ đúng màu trang, tự đổi sáng/tối, tự xếp dọc trên điện thoại:
+
+````
+```so-do
+kieu: luong            (luong = các bước nối tiếp, 2–9 bước | vong = vòng lặp, 3–6 bước | hai-ben = so sánh)
+tieu-de: <chú thích dưới hình: hình này cho thấy gì>
+giua: <chữ giữa vòng / trên mũi tên hai-ben, tuỳ chọn>
+- *Bước nổi bật | dòng phụ ngắn      (dấu * = tô màu tím: chỗ người phải duyệt / ý chính)
+- Bước thường | dòng phụ
+```
+```so-do
+kieu: hai-ben
+tieu-de: …
+trai: Cách cũ
+- ý
+phai: *Cách nên dùng
+- ý
+```
+````
+
+- Mỗi ô dưới ~40 ký tự. Không vẽ sơ đồ trùng y một bảng ngay cạnh — chọn một trong hai.
+- Khối ``` phải nằm ở **đầu dòng riêng**, có dòng trống trước và sau (``` giữa dòng sẽ làm khối không hiện; máy soát bắt lỗi này).
+- Xem thử: `CAMNANG_DIR=… bash ~/.claude/skills/tom-tat-video/scripts/xem_truoc.sh` rồi mở `http://localhost:8765/?v=<số>#hoc-lieu::m-<id>`.

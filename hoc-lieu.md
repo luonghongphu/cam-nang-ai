@@ -23,6 +23,7 @@ Bài học ở đây dùng chung cách đánh dấu tiến độ với tab Claud
 
 ```hoc-lieu-muc
 id: buoi-2026-12-10
+nguon: Buổi training nội bộ ngày 10/12/2026, 90 phút (không có bản ghi công khai)
 loai: buoi-hoc
 thu-muc: Buổi học đã dự
 tieu-de: Dùng AI giỏi cho việc hằng ngày
@@ -71,6 +72,21 @@ Buổi học chia harness thành 9 thành phần và so với môi trường gi�
 | 8 | Hook (chốt kiểm tự động) | Bài sai số liệu, thiếu nguồn hay có chữ cấm thì bị chặn trước khi tới tay khách | Công ty / người cài Claude Code |
 | 9 | Permission (quyền hạn) | Việc nào AI được tự làm, việc nào phải hỏi người (xoá file, gửi email) | Công ty / người cài |
 
+```so-do
+kieu: hai-ben
+tieu-de: Bộ não thì không sửa được, nhưng phần bao quanh nó (harness) thì bạn tự chỉnh được
+giua: bao quanh
+trai: Model, "bộ não"
+- Claude, ChatGPT, Gemini
+- Bạn không sửa được
+- Đổi model không gỡ được lỗi do thiếu bối cảnh
+phai: *Harness, phần bạn chỉnh được
+- Hướng dẫn nền (system prompt)
+- Tài liệu đưa vào (context)
+- Project để lưu bối cảnh
+- Skill và tìm web
+```
+
 **Bốn thứ bạn chỉnh được ngay hôm nay trên ChatGPT hay Claude:**
 
 - **System prompt:** phần hướng dẫn của Project trong Claude và ChatGPT. (Lưu ý: Gem của Gemini trên tài khoản cá nhân đã chuyển thành "skills" từ 17/11/2026, [nguồn](https://support.google.com/gemini/answer/18560919).)
@@ -116,6 +132,14 @@ Ba nấc xử lý:
 2. **Đã ghi mà vẫn lặp:** chuyển thành hook.
 3. **Hook chạy mỗi lần trước khi đăng:** lỗi máy sửa được thì tự sửa (gỡ đuôi `utm_source`). Lỗi cần người thì chặn lại và báo (nguồn ghi "ChatGPT" phải có người đi tìm nguồn gốc).
 
+```so-do
+kieu: luong
+tieu-de: Ba nấc xử lý một lỗi AI hay lặp lại: từ ghi chép tới chặn tự động
+- Gặp lỗi lần đầu | ghi vào sổ lỗi
+- Ghi rồi vẫn lặp | chuyển thành hook
+- *Hook chạy mỗi lần | tự sửa, hoặc chặn và báo
+```
+
 Vì sao hook chắc hơn? Tài liệu Claude Code ghi rõ: CLAUDE.md chỉ là bối cảnh để AI tham khảo, không phải lệnh bắt buộc. Còn hook là lệnh **luôn chạy** ở thời điểm cố định và có thể chặn hành động ([nguồn](https://code.claude.com/docs/en/hooks-guide)). Riêng đuôi `utm_source=chatgpt.com`: ChatGPT thường gắn đuôi này vào link nguồn, nhưng không phải link nào cũng có ([nguồn](https://www.seerinteractive.com/insights/are-ai-sites-like-chatgpt-sending-your-website-traffic)).
 
 ```thu-ngay
@@ -143,6 +167,16 @@ cap: hl
 nhan: Buổi học 10/12
 thoi-gian: 7 phút
 nho: Kết quả tốt hay dở phụ thuộc vào 3 lần bạn can thiệp: **nói rõ đề bài** trước khi giao, **bắt AI vẽ khung** trước khi làm, **kiểm 4 chỗ hay bịa** (số liệu, tên riêng, nguồn/link, ngày tháng) trước khi dùng. Người giữ mục tiêu và dữ liệu thật, AI giữ cách làm.
+```
+
+```so-do
+kieu: luong
+tieu-de: Người và AI thay phiên nhau. Ba ô màu tím là ba lần bạn phải can thiệp
+- *Bạn: nói rõ đề bài | brief đủ ý, một mục tiêu
+- AI: đưa dàn ý | chưa viết vội
+- *Bạn: chốt dàn ý | hoặc chọn 1 trong 2–3 phương án
+- AI: làm bài | theo dàn ý đã chốt
+- *Bạn: kiểm 4 chỗ hay bịa | số liệu, tên, nguồn, ngày
 ```
 
 | Bước | Câu cần tự hỏi | Việc làm |
@@ -230,6 +264,15 @@ khach-a/             ← mỗi khách một thư mục
 
 Claude Code đọc file CLAUDE.md chung (`~/.claude/CLAUDE.md`) trước, rồi đọc CLAUDE.md của thư mục đang mở ([nguồn](https://code.claude.com/docs/en/memory)).
 
+```so-do
+kieu: luong
+tieu-de: Mỗi phiên mới, Claude Code đọc luật chung trước rồi mới đọc luật riêng của khách
+- Mở phiên mới | trong thư mục khách
+- Đọc CLAUDE.md chung | giọng văn, điều cấm
+- Đọc CLAUDE.md của khách | bối cảnh riêng
+- *Làm việc đúng luật | không cần nhắc lại trong chat
+```
+
 **CLAUDE.md chuẩn gồm 7 mục ngắn:** tên dự án · dự án là gì (làm gì, bao lâu một lần) · người đọc · giọng văn · luật bắt buộc (mỗi dòng một luật, kèm lý do) · thế nào là đạt (thước đo kiểm được, ví dụ "leader sửa dưới 10%") · tài liệu trong thư mục (chỉ trỏ tên file, không chép nội dung dài vào).
 
 Bốn nguyên tắc viết (khớp với tài liệu của Anthropic, [nguồn](https://code.claude.com/docs/en/memory)): dưới 200 dòng; viết cụ thể, kiểm được; không để hai luật mâu thuẫn, vì AI có thể chọn bừa một luật; việc nhiều bước thì tách thành skill.
@@ -284,6 +327,15 @@ Ví dụ script 0 token (không tốn lượt AI): chép lời cuộc họp bằ
 2. Chợ skill: [skills.sh](https://skills.sh) và [tessl.io](https://tessl.io/skills) (có chấm điểm chất lượng và độ an toàn).
 3. GitHub, sắp xếp theo số sao.
 4. Hỏi người đã dùng thật.
+
+```so-do
+kieu: luong
+tieu-de: Từ tìm skill có sẵn tới skill của riêng mình
+- Tìm bằng từ khoá tiếng Anh | + "skill claude"
+- Soát 5 điều | sao, cập nhật, giấy phép…
+- Chạy thử riêng | thư mục trống, dữ liệu mẫu
+- *Học cấu trúc | giữ khung, thay luật của mình
+```
 
 **Soát 5 điều trước khi cài:**
 
@@ -381,6 +433,7 @@ mo-ta: Chọn khách đang chạy nhiều bài nhất. Mỗi ngày làm một b�
 
 ```hoc-lieu-muc
 id: bm-context-engineering
+nguon: Anthropic Engineering · Effective context engineering for AI agents
 loai: bookmark
 thu-muc: Bookmark hay
 tieu-de: Effective context engineering for AI agents (Anthropic)
@@ -405,6 +458,7 @@ vi-sao: Giải thích gốc rễ của chuyện "đưa thừa tài liệu thì A
 
 ```hoc-lieu-muc
 id: bm-harness-agents
+nguon: Anthropic Engineering · Effective harnesses for long-running agents
 loai: bookmark
 thu-muc: Bookmark hay
 tieu-de: Effective harnesses for long-running agents (Anthropic)
@@ -429,6 +483,7 @@ vi-sao: Nguồn chính thống của chữ "harness" dùng trong buổi học.
 
 ```hoc-lieu-muc
 id: bm-claude-md
+nguon: Tài liệu Claude Code · Manage Claude's memory (CLAUDE.md)
 loai: bookmark
 thu-muc: Bookmark hay
 tieu-de: Quản lý CLAUDE.md (tài liệu Claude Code)
@@ -454,7 +509,9 @@ vi-sao: Trang gốc cho các luật viết CLAUDE.md ở bài A.4.
 
 ```hoc-lieu-muc
 id: vd-prompting-101
+nguon: Anthropic · Prompting 101 (YouTube, Code w/ Claude 05/2025)
 loai: video
+anh: anh/bia-prompting-101.jpg
 thu-muc: Video bài giảng
 tieu-de: Prompting 101: dựng một prompt tốt từ con số 0
 mo-ta: Hai kỹ sư Anthropic sửa dần một prompt đọc biên bản tai nạn xe, từ bản AI đoán sai thành tai nạn trượt tuyết tới bản trả lời chắc chắn, đúng khuôn. Học khung prompt 5 phần, thẻ XML, cách chống bịa và chốt định dạng đầu ra.
@@ -477,6 +534,16 @@ vi-sao: Xem cách người của Anthropic sửa prompt qua từng bản, áp đ
 ```
 
 Video là một buổi hướng dẫn trên sân khấu: hai kỹ sư của Anthropic nhận bài toán **đọc biên bản tai nạn xe bằng tiếng Thuỵ Điển và một hình vẽ tay, rồi kết luận xe nào có lỗi**. Họ sửa prompt qua 5 bản, mỗi bản thêm một phần, và chạy thử ngay để xem AI trả lời khác đi thế nào.
+
+```so-do
+kieu: vong
+tieu-de: Viết prompt là một vòng lặp: thử, xem AI sai ở đâu, thêm đúng thông tin còn thiếu
+giua: Sửa qua 5 bản
+- *Viết prompt | bắt đầu từ bản đơn giản
+- Chạy thử | trên dữ liệu thật
+- Xem AI sai ở đâu | vd đoán nhầm bối cảnh
+- Thêm thông tin còn thiếu | bối cảnh, mẫu biểu, thứ tự
+```
 
 ![Bài toán trong video: biên bản tai nạn có 17 ô đánh dấu và hình vẽ tay hiện trường](anh/p101-bai-toan-tai-nan.jpg)
 
@@ -503,6 +570,16 @@ nho: Prompt giao việc nên đi theo thứ tự **vai trò & nhiệm vụ → n
 **Vì sao bản đầu sai?** Prompt chỉ có một câu, AI không biết mình đang ở bối cảnh nào nên phải đoán. Hai kỹ sư nhấn mạnh viết prompt là việc **thử, xem kết quả, sửa** (phút 03:10): mỗi lần AI sai là một gợi ý để thêm thông tin vào prompt.
 
 Khung họ khuyên dùng khi muốn AI làm trúng ngay trong một lần gửi (phút 04:24):
+
+```so-do
+kieu: luong
+tieu-de: Khung prompt 5 phần, đọc từ trái sang phải
+- *Vai trò & nhiệm vụ | 1–2 câu đầu tiên
+- Nội dung cần xử lý | thay đổi mỗi lần
+- Hướng dẫn từng bước | làm gì trước, gì sau
+- Ví dụ mẫu | không bắt buộc
+- *Nhắc lại điều quan trọng | đặt ở cuối
+```
 
 ![Slide khung prompt 5 phần trong video](anh/p101-khung-prompt.jpg)
 
@@ -568,6 +645,16 @@ nho: Dùng **thẻ kiểu XML** (vd `<du_lieu>…</du_lieu>`) để tách các p
 | Bắt dẫn chứng | Kết luận gì cũng phải chỉ ra ô nào trong biên bản đã được đánh dấu | "Mỗi nhận định phải ghi rõ lấy từ cột nào, dòng nào của báo cáo" |
 | Chỉ định thứ tự đọc | Đọc biên bản (rõ ràng) trước, rồi mới xem hình vẽ (mơ hồ) | Đọc số liệu GSC trước, rồi mới đọc ghi chú của khách để giải thích |
 
+```so-do
+kieu: luong
+tieu-de: Thứ tự đọc chống bịa: phần rõ ràng trước, phần mơ hồ sau, kết luận phải có dẫn chứng
+- Đọc biên bản | phần rõ ràng
+- Liệt kê điều chắc chắn | ô nào đã đánh dấu
+- Xem hình vẽ | phần mơ hồ
+- Đối chiếu hai nguồn | có khớp không
+- *Kết luận + dẫn chứng | không chắc thì nói không chắc
+```
+
 Thứ tự đọc là phát hiện quan trọng nhất của nhóm làm demo (phút 17:20): người thật cũng không nhìn hình vẽ trước, vì hình vẽ chỉ có nghĩa khi đã biết đây là vụ tai nạn xe nào. Một tác dụng phụ: khi được dặn "soát kỹ từng ô", AI liệt kê đủ cả 17 ô. Nếu không cần dài vậy thì phải sửa lại lời dặn.
 
 ```thu-ngay
@@ -615,6 +702,19 @@ nho: Muốn dùng kết quả cho bước sau (đưa vào bảng, vào phần m�
 - **Prefill** (viết sẵn chữ mở đầu câu trả lời cho AI, phút 22:15): các model Claude từ đời 4.6 trở đi báo lỗi khi gửi kiểu này qua API. Thay bằng *structured outputs* (tính năng ép kết quả đúng khuôn) hoặc dặn rõ trong prompt.
 - **Extended thinking** (cho AI thời gian suy nghĩ trước khi trả lời, phút 23:23): ý chính vẫn đúng — đọc phần suy nghĩ của AI để biết nó hiểu sai ở đâu rồi sửa prompt. Nhưng từ đời 4.6, Claude chuyển sang *adaptive thinking*: AI tự quyết nghĩ nhiều hay ít, mình chỉnh bằng mức *effort* (độ chịu khó) thay vì đặt số token.
 
+```so-do
+kieu: hai-ben
+tieu-de: Ép AI trả lời đúng khuôn: cách trong video đã cũ và cách nên dùng bây giờ
+giua: nay
+trai: Prefill (trong video, đã cũ)
+- Viết sẵn chữ mở đầu câu trả lời cho AI
+- Model Claude từ đời 4.6 trở đi báo lỗi khi gửi kiểu này
+phai: *Cách nên dùng
+- Dặn rõ trong prompt: bọc kết quả trong một thẻ riêng
+- Lập trình viên dùng structured outputs để ép đúng khuôn
+- Phần lập luận vẫn giữ, chỉ lấy phần trong thẻ
+```
+
 ```thu-ngay
 Thử chốt định dạng đầu ra cho việc viết meta description hàng loạt.
 ---
@@ -657,3 +757,305 @@ Ngày kiểm: 15/12/2026. **Đúng** = khớp nguồn chính thống · **Đã c
 | Extended thinking trên Claude 3.7 và Claude 4 | Đã cũ: từ đời 4.6 chuyển sang *adaptive thinking* (AI tự quyết nghĩ bao nhiêu, chỉnh bằng mức *effort*); từ đời 4.7 không còn đặt số token cho phần suy nghĩ | [Adaptive thinking](https://platform.claude.com/docs/en/build-with-claude/adaptive-thinking), [What's new in Claude 4.6](https://platform.claude.com/docs/en/about-claude/models/whats-new-claude-4-6) |
 | Phần prompt cố định hợp với prompt caching | Đúng | [Prompt caching](https://platform.claude.com/docs/en/build-with-claude/prompt-caching) |
 | Đọc dữ liệu rõ ràng trước, phần mơ hồ sau thì kết luận chuẩn hơn | Chưa kiểm chứng được: kinh nghiệm từ một demo, chưa thấy tài liệu chính thức nói riêng | — |
+
+## Claude Code tự edit video từ A–Z (Vincent Do, video)
+
+```hoc-lieu-muc
+id: vd-claude-code-edit-video
+nguon: Vincent Do | AI & SEO · Hướng dẫn Claude Code tự edit video (YouTube, 12/2026)
+loai: video
+anh: anh/bia-claude-code-edit-video.jpg
+thu-muc: Video bài giảng
+tieu-de: Claude Code tự edit video: từ thư mục trống tới Short có phụ đề
+mo-ta: Hướng dẫn 50 phút dùng Claude Code và 4 công cụ mã nguồn mở để cắt khoảng lặng, học phong cách video viral, dựng chữ chạy, phụ đề tiếng Việt, rồi biến góp ý thành skill để video sau ít phải sửa.
+ngay: 15/12/2026
+chu-de: Claude Code, Dựng video, Skill
+link: https://www.youtube.com/watch?v=yifADE7GevM
+```
+
+```bookmark
+link: https://www.youtube.com/watch?v=yifADE7GevM
+nguon: Vincent Do | AI & SEO (YouTube, 12/2026, 50 phút) · video · cộng đồng
+ngay-luu: 15/12/2026
+chu-de: Claude Code, Dựng video, Skill
+vi-sao: Quy trình dựng video bằng Claude Code rất gần việc làm video ngắn cho fanpage; phần "góp ý → skill" áp dụng được cho mọi việc lặp lại.
+- Claude Code dựng video bằng HTML/CSS chứ không vẽ từng khung hình như Veo, Sora, nên chữ tiếng Việt, logo và màu thương hiệu giữ đúng.
+- Bộ đồ nghề gồm 4 công cụ mã nguồn mở: cắt khoảng lặng và câu vấp, soi phong cách video viral, dựng chuyển động, chữ viết tay.
+- Claude luôn lập bảng đề xuất cắt cho người duyệt trước rồi mới cắt.
+- Sau mỗi video, cho Claude tổng kết các góp ý thành skill và sổ bài học để video sau ít phải sửa.
+- Theo kinh nghiệm người làm: video dưới 3 phút thì gói 20 USD đủ, video 20–30 phút dễ chạm giới hạn phiên 5 tiếng.
+```
+
+Video hướng dẫn trọn quy trình: mở một thư mục trống trong Claude Code, cài bộ công cụ, rồi để Claude **tự cắt, tự dựng, tự gắn phụ đề** một video ngắn từ file quay màn hình. Người làm chỉ duyệt và góp ý. Đây là video của một kênh cộng đồng (không phải Anthropic), nên các con số chi phí là trải nghiệm riêng của người làm.
+
+```so-do
+kieu: luong
+tieu-de: 5 giai đoạn dựng video bằng Claude Code. Ô màu tím là chỗ người làm phải duyệt
+- Chuẩn bị | cài 4 công cụ, viết CLAUDE.md
+- *Cắt thô | duyệt bảng đề xuất cắt
+- Học phong cách | soi 1 video viral
+- Dựng | chữ chạy, phụ đề, khung 9:16
+- *Sửa và đúc kết | góp ý → skill
+```
+
+| Giai đoạn | Việc chính | Người làm làm gì |
+|---|---|---|
+| 0. Chuẩn bị | Tạo thư mục, cài 4 công cụ, viết CLAUDE.md (bộ luật cho Claude) | Chạy 1 câu lệnh cài đặt |
+| 1. Cắt thô | Bóc lời, tìm khoảng lặng và câu vấp, đề xuất chỗ cắt | **Duyệt bảng đề xuất** |
+| 2. Học phong cách | Soi một video viral: bố cục, màu, hiệu ứng | Chọn video mẫu thật sự viral |
+| 3. Dựng | Chữ chạy, chữ viết tay, phụ đề màu, cắt khung dọc 9:16 | Chọn màu thương hiệu |
+| 4. Sửa và đúc kết | Nhận góp ý, sửa, rồi ghi thành skill và sổ bài học | Góp ý cụ thể |
+
+### V2.1. Vì sao Claude Code dựng được video, và cần chuẩn bị gì
+
+```bai-hoc
+id: hl-ccv-chuan-bi
+cap: hl
+nhan: Video Claude Code edit video
+thoi-gian: 6 phút
+nho: Claude Code **viết code HTML/CSS để dựng video** từ cảnh quay thật, không tự vẽ khung hình như Veo hay Sora, nên **chữ tiếng Việt, logo, màu thương hiệu không bị méo**. Vì chạy ngay trên máy nên Claude đọc và cắt được file video của bạn.
+```
+
+**Hai kiểu "AI làm video" khác nhau** (phút 02:36):
+
+```so-do
+kieu: hai-ben
+tieu-de: Hai kiểu "AI làm video": vẽ mới từng khung hình và ghép cảnh thật bằng code
+giua: khác nhau
+trai: AI tạo video (Veo, Sora…)
+- Vẽ ra từng khung hình mới
+- Chữ tiếng Việt dễ sai dấu, logo dễ méo
+- Người nói ước tính đắt gấp 10–50 lần qua API
+- Hợp với cảnh minh hoạ không có thật
+phai: *Claude Code dựng video
+- Ghép cảnh quay thật với chữ, hình bằng HTML/CSS
+- Dùng font và logo thật nên giữ đúng
+- Tính vào hạn mức gói Claude đang dùng
+- Hợp với video người thật nói, hướng dẫn, review
+```
+
+Người nói chia 4 dạng video làm được, trong đó dễ áp dụng nhất là: cắt video dài thành Short có hiệu ứng và phụ đề màu, và video không lộ mặt do AI tự tìm cảnh, minh hoạ rồi ghép (phút 00:50).
+
+**Chuẩn bị** (phút 04:27 – 10:00):
+
+- Mở tab Code trong app Claude trên máy tính, chọn một thư mục làm việc.
+- Cài **4 công cụ mã nguồn mở** bằng một câu lệnh nhờ Claude chạy (xem bảng kiểm chứng): HyperFrames của HeyGen (dựng video bằng HTML), herk-edit-kit (cắt khoảng lặng, câu vấp), rea-video (soi phong cách video mẫu), tegaki (hiệu ứng chữ viết tay).
+- Máy: người nói khuyên Mac từ 16GB RAM; Windows cần card đồ hoạ từ 8GB; Mac 8GB chỉ nên làm video ngắn.
+- Viết **CLAUDE.md** cho thư mục: luật Claude phải theo, ví dụ luôn dùng font tiếng Việt có dấu, không cắt cụt chữ cuối câu. Sau khi cài, nhờ Claude dựng thử một câu "xin chào Việt Nam" để soát font.
+
+```thu-ngay
+Chưa cần cài gì: nhờ Claude lên sẵn "bộ luật" cho thư mục dựng video của bạn.
+---
+Mình sắp dùng Claude Code để dựng video ngắn dọc 9:16 cho fanpage (người thật nói, tiếng Việt). Hãy viết giúp file CLAUDE.md cho thư mục dự án gồm: cấu trúc thư mục (input, reference, work, output), luật về font tiếng Việt có dấu, luật cắt (không cắt cụt chữ cuối câu, chừa nhịp thở), luật màu thương hiệu [điền mã màu], và quy định luôn lập bảng đề xuất cắt cho mình duyệt trước khi cắt. Viết ngắn, dưới 60 dòng.
+```
+
+```trac-nghiem
+? Vì sao video Claude Code dựng giữ đúng chữ tiếng Việt và logo hơn video do Veo, Sora tạo ra?
+- Vì Claude Code dùng model vẽ hình tốt hơn
++ Vì Claude Code ghép cảnh thật và chữ bằng HTML/CSS với font, ảnh logo thật, không vẽ lại từng khung hình
+- Vì Claude Code chỉ làm được video tiếng Việt
+> Veo, Sora tự vẽ khung hình nên chữ và logo dễ méo. Claude Code viết code để đặt chữ, logo thật lên cảnh quay thật.
+
+? Bạn muốn Claude luôn dùng font tiếng Việt có dấu cho mọi video trong thư mục. Nên ghi luật này ở đâu?
++ Trong file CLAUDE.md của thư mục
+- Nhắc lại trong mỗi câu chat
+- Đổi tên file video có chữ "tiếng Việt"
+> CLAUDE.md là bộ luật Claude đọc mỗi khi làm việc trong thư mục đó, ghi một lần là dùng mãi.
+```
+
+### V2.2. Quy trình dựng một video ngắn: cắt thô → học phong cách → dựng
+
+```bai-hoc
+id: hl-ccv-quy-trinh
+cap: hl
+nhan: Video Claude Code edit video
+thoi-gian: 8 phút
+nho: Claude **bóc lời, tìm khoảng lặng và câu vấp, lập bảng đề xuất cắt để bạn duyệt** rồi mới cắt. Muốn video đẹp, cho Claude **soi một video viral thật** để học bố cục, màu, hiệu ứng, rồi áp vào video của mình. Luôn **thử trên 2 phút đầu** trước khi chạy cả video.
+```
+
+**Bước 1: cắt khoảng lặng và câu vấp** (phút 11:02). Người nói đưa file quay màn hình (nhẹ, chạy nhanh hơn bản 4K). Claude chạy Whisper (công cụ nghe giọng nói và chép thành chữ) để bóc lời, tìm chỗ nói vấp, nói lặp và khoảng lặng, rồi **lập bảng các đoạn đề xuất bỏ, chưa cắt gì**. Ví dụ trong video: khoảng 6 phút lời nói, Claude đề xuất bỏ khoảng 26 giây (gồm 10,5 giây lặng).
+
+```so-do
+kieu: luong
+tieu-de: Quy trình dựng một video ngắn. Hai ô màu tím là lúc Claude dừng lại chờ bạn
+- Quay màn hình | file nhẹ, chạy nhanh
+- Bóc lời | Whisper nghe và chép chữ
+- *Bảng đề xuất cắt | bạn duyệt
+- Cắt + làm mờ | che thông tin riêng
+- Học phong cách | từ video viral
+- Dựng | chữ, phụ đề, khung 9:16
+- *Bản xem thử | bạn góp ý
+```
+
+![Claude lập bảng các đoạn đề xuất bỏ, có mốc thời gian và câu còn lại, chờ người duyệt](anh/ccv-de-xuat-cat.jpg)
+
+*Ảnh cắt từ video (phút 13:00): bảng đề xuất cắt gồm mốc thời gian, câu bỏ và câu giữ lại. Người làm duyệt xong Claude mới cắt.*
+
+Ba lưu ý của người nói:
+
+- Whisper nghe tiếng Việt chưa chuẩn (vd nghe sai chữ "Claude"), nhưng Claude tự sửa theo ngữ cảnh.
+- Cắt quá sát làm chuyển cảnh bị giật, nên dặn thêm "chừa nhịp, đừng cắt sát" và ghi luật đó vào skill (phút 14:14).
+- Claude tự hỏi có cần làm mờ thông tin cá nhân trên màn hình không; nên trả lời có (phút 17:01).
+
+**Bước 2: học phong cách từ video viral** (phút 19:01). Dán link một video ngắn đang viral vào công cụ rea-video. Claude tải về, cắt từng cảnh, rồi viết báo cáo: video chia mấy phần, bố cục chữ, bảng màu, kiểu chuyển cảnh. Nên mở cuộc chat mới cho bước này để đỡ tốn bối cảnh (context).
+
+![Màn hình Claude dựng video theo phong cách vừa học, bên phải là báo cáo phân tích video mẫu](anh/ccv-phan-tich-style.jpg)
+
+*Ảnh cắt từ video (phút 25:00): bên trái Claude lên danh sách việc để dựng bản demo, bên phải là báo cáo phân tích phong cách video mẫu.*
+
+**Bước 3: dựng** (phút 23:36). Claude đọc các skill, viết kịch bản cảnh theo lời thoại, cắt khung dọc 9:16 từ cảnh 4K, thêm chữ chạy, chữ viết tay, phụ đề màu theo màu thương hiệu, rồi mở bản xem thử. Video mẫu ra 17 cảnh và 86 cụm phụ đề.
+
+*Áp vào việc marketing (ví dụ của người tóm tắt):* lấy một video livestream hay buổi chia sẻ dài, nhờ Claude cắt thành 3–5 Short theo phong cách của một kênh đối thủ đang làm tốt.
+
+```thu-ngay
+Học phong cách từ video viral mà chưa cần cài công cụ: chỉ cần lời thoại và mô tả.
+---
+Đây là lời thoại của một video ngắn đang viral trong ngành mình: [dán lời thoại]. Mô tả hình ảnh mình quan sát được: [bố cục, màu, chữ trên màn hình]. Hãy phân tích: video chia mấy đoạn, mỗi đoạn dài bao lâu, câu mở đầu giữ chân người xem bằng cách nào, chữ trên màn hình xuất hiện lúc nào. Sau đó lập "công thức" 5–7 dòng để mình áp vào video tiếp theo của mình về [chủ đề].
+```
+
+```trac-nghiem
+? Trong quy trình ở video, Claude làm gì ngay sau khi tìm ra các câu vấp và khoảng lặng?
+- Cắt luôn để tiết kiệm thời gian
++ Lập bảng các đoạn đề xuất bỏ để người làm duyệt trước
+- Gửi video lên YouTube
+> Người làm duyệt bảng xong Claude mới cắt. Cách "đề xuất trước, làm sau" giúp không mất đoạn quan trọng.
+
+? Video sau khi cắt bị giật ở chỗ chuyển câu. Cách xử lý theo video là gì?
+- Đổi sang công cụ cắt khác
++ Dặn Claude chừa nhịp, không cắt sát, và ghi luật này vào skill để lần sau tự làm
+- Bỏ bước cắt khoảng lặng
+> Người nói thêm ghi chú "đừng cắt sát" và đưa vào skill, để lỗi này không lặp lại ở video sau.
+```
+
+### V2.3. Biến góp ý thành skill: vòng lặp tự cải thiện
+
+```bai-hoc
+id: hl-ccv-gop-y-skill
+cap: hl
+nhan: Video Claude Code edit video
+thoi-gian: 7 phút
+nho: Góp ý bản nháp **cụ thể, đánh số từng ý**. Xong mỗi video, nhờ Claude **tổng kết: làm đúng gì, sai gì, giữ gì, sửa gì**, rồi ghi vào skill, CLAUDE.md và một **thư mục "learning"** (sổ bài học). Video đầu lâu nhất; càng về sau càng ít phải sửa.
+```
+
+```so-do
+kieu: vong
+tieu-de: Vòng lặp tự cải thiện: mỗi video kết thúc bằng bước đúc kết, video sau ít phải sửa hơn
+giua: Video sau ít sửa hơn
+- Dựng bản nháp | theo skill hiện có
+- Góp ý đánh số | cụ thể từng ý
+- Claude sửa | đến khi chốt
+- *Đúc kết | ghi vào skill + sổ learning
+```
+
+**Góp ý bản nháp** (phút 28:11). Người nói đưa một danh sách 8 góp ý đánh số, ví dụ:
+
+| Góp ý | Kiểu góp ý |
+|---|---|
+| Đổi font viết tay sang font chuyên nghiệp hợp ngành | Phong cách |
+| Bớt tiếng hiệu ứng "tích tích" lặp lại | Âm thanh |
+| Đầu người không được lòi ra ngoài khung bo góc | Lỗi kỹ thuật |
+| Đổi tím sang cam đất cho hợp màu thương hiệu | Màu sắc |
+| Khi đang thao tác máy tính thì cắt thẳng cảnh quay màn hình, chữ đặt phía dưới | Bố cục |
+| Bỏ bớt từ đệm "thì, là" nhưng giữ nhịp nói tự nhiên | Lời |
+
+**Đúc kết thành skill** (phút 36:03). Sau khi chốt video, nhờ Claude xem lại toàn bộ quá trình góp ý và ghi ra bài học. Luật chung đưa vào skill hoặc CLAUDE.md, còn từng lỗi cụ thể ghi vào thư mục "learning". Ví dụ người nói nêu: lần trước bỏ sót lỗi đầu lòi khỏi khung, nên từ nay phải tự soát lỗi này trước khi đưa bản nháp (phút 37:29).
+
+Người nói cho biết video đầu tiên tốn thời gian nhất, còn từ video thứ ba, thứ tư Claude đã nắm gu của người làm (phút 45:49).
+
+*Áp vào việc khác (ví dụ của người tóm tắt):* cách này dùng được cho mọi việc lặp lại như viết bài, làm báo cáo, thiết kế banner: góp ý theo danh sách đánh số, cuối việc nhờ Claude cập nhật skill.
+
+```thu-ngay
+Cuối một việc vừa làm xong với Claude (bài viết, báo cáo, video), nhờ Claude đúc kết góp ý thành luật dùng lại.
+---
+Mình vừa góp ý cho bạn nhiều lần trong cuộc trò chuyện này. Hãy xem lại toàn bộ và lập 4 nhóm: (1) bạn làm đúng ngay từ đầu, (2) mình phải sửa và sửa ở đâu, (3) luật nên giữ cho mọi lần sau, (4) lỗi cụ thể cần tự soát trước khi đưa bản nháp. Với nhóm 3, viết sẵn đoạn để mình dán vào skill hoặc CLAUDE.md. Với nhóm 4, viết thành checklist ngắn.
+```
+
+```trac-nghiem
+? Sau khi chốt video đầu tiên, việc nào giúp video thứ hai ít phải sửa nhất?
+- Xoá cuộc chat cũ để Claude làm lại từ đầu
++ Nhờ Claude tổng kết góp ý thành luật trong skill/CLAUDE.md và ghi lỗi cụ thể vào sổ bài học
+- Dùng lại nguyên prompt cũ, không thay đổi gì
+> Bộ nhớ tự động của Claude không chắc giữ đủ từng góp ý. Ghi rõ thành luật trong skill, CLAUDE.md hay thư mục bài học thì lần sau Claude chắc chắn đọc lại.
+
+? Cách góp ý nào giúp Claude sửa đúng nhất?
+- "Chưa đẹp lắm, làm lại nhé"
++ Danh sách đánh số, mỗi ý nói rõ chỗ nào sai và muốn thành thế nào
+- Gửi lại video mẫu và không nói gì thêm
+> Góp ý cụ thể, đánh số giúp Claude sửa từng ý và sau đó tổng kết lại được thành luật.
+```
+
+### V2.4. Chi phí, chọn gói và nhận định
+
+```bai-hoc
+id: hl-ccv-chi-phi
+cap: hl
+nhan: Video Claude Code edit video
+thoi-gian: 4 phút
+nho: Theo trải nghiệm của người nói: video ngắn vài phút thì **gói 20 USD đủ**; video dài 20–30 phút dễ **chạm giới hạn phiên 5 tiếng**, nên tháng đầu dùng **gói 100 USD** để làm nhiều và hoàn thiện quy trình, sau đó có thể hạ gói. Đây là kinh nghiệm cá nhân, không phải số liệu chính thức.
+```
+
+```so-do
+kieu: hai-ben
+tieu-de: Chọn gói theo kinh nghiệm của người làm video (không phải số liệu chính thức)
+giua: khi làm nhiều
+trai: Gói 20 USD
+- Đủ cho video ngắn, dưới khoảng 3 phút
+- Video 20–30 phút dễ chạm giới hạn phiên 5 tiếng
+phai: *Gói 100 USD (tháng đầu)
+- Làm nhiều video để hoàn thiện quy trình
+- Sau 3–4 video Claude nắm gu, có thể hạ gói
+- Vẫn rẻ hơn thuê ngoài theo người nói
+```
+
+| Nội dung | Người nói chia sẻ | Phút |
+|---|---|---|
+| Một video ngắn 2 phút | Khoảng 1% hạn mức tuần của tài khoản 100 USD, quy ra khoảng 30.000 đồng | 03:19 |
+| Video dài | Vài chục nghìn đồng tiền token (khi dùng model 5.5) | 47:09 |
+| Gói 20 USD | Đủ cho video dưới khoảng 3 phút | 44:07 |
+| Video 20–30 phút | Dễ chạm giới hạn phiên 5 tiếng, phải chờ phiên sau | 44:07 |
+| Tháng đầu | Khuyên gói 100 USD (khoảng 2,5 triệu đồng, thực trả cao hơn do thuế, phí thẻ) | 45:49 |
+| So với thuê ngoài | 6–8 video ngắn thuê ngoài khoảng 8–10 triệu đồng; tự làm rẻ hơn 3–5 lần | 45:49 |
+
+**Nhận định của người nói** (phút 47:09): chi phí dựng video bằng AI sẽ tiến gần về 0, ai cũng làm được; khác biệt nằm ở nội dung, gu thẩm mỹ và công sức của con người. Đây là dự đoán, không có số liệu kèm theo.
+
+```thu-ngay
+Ước lượng xem tự dựng video bằng Claude có đáng không, trước khi nâng gói.
+---
+Mỗi tháng mình cần khoảng [số] video ngắn dài [số] phút và [số] video dài [số] phút. Hiện mình [thuê ngoài với giá … / tự dựng mất … giờ mỗi video]. Hãy lập bảng so sánh 3 phương án: gói Pro 20 USD, gói Max 100 USD, tiếp tục cách cũ. Tính cả thời gian mình phải duyệt và góp ý. Chỗ nào thiếu số liệu thì ghi [CẦN SỐ LIỆU], đừng tự đoán.
+```
+
+```trac-nghiem
+? Bạn dựng một video 25 phút bằng Claude Code trên gói 20 USD và bị dừng giữa chừng. Theo video, nguyên nhân khả dĩ nhất là gì?
+- Video quá dài nên Claude Code không xử lý được
++ Chạm giới hạn dùng của phiên 5 tiếng, phải chờ phiên sau hoặc dùng gói cao hơn
+- Máy tính hết dung lượng ổ cứng
+> Người nói chia sẻ video 20–30 phút dễ chạm trần phiên 5 tiếng trên gói thấp; hạn mức theo phiên 5 tiếng là thông tin chính thức của Anthropic.
+```
+
+**Lưu ý khi xem:** kênh có giới thiệu bộ kit tặng kèm và các khoá học trả phí ở phần mô tả video. Bốn công cụ trong video đều là mã nguồn mở, tải trực tiếp trên GitHub được (link ở bảng kiểm chứng).
+
+```the-on
+HyperFrames | Công cụ mã nguồn mở của HeyGen, dựng video bằng HTML/CSS để AI điều khiển được
+Khoảng lặng / câu vấp | Đoạn im lặng hoặc nói lặp, nói sai cần cắt bỏ cho video gọn
+Whisper | Công cụ nghe giọng nói và chép thành chữ, dùng để bóc lời video
+Khung 9:16 | Khung dọc dùng cho TikTok, Reels, Shorts
+CLAUDE.md | File luật Claude tự đọc mỗi khi làm việc trong thư mục đó
+Thư mục learning | Sổ ghi lỗi cụ thể đã gặp để Claude tự soát ở các video sau
+Giới hạn phiên 5 tiếng | Hạn mức dùng Claude tính theo từng khung 5 giờ, hết thì phải chờ phiên sau
+```
+
+### V2.5. Kiểm chứng các ý trong video
+
+Ngày kiểm: 15/12/2026. **Đúng** = khớp nguồn chính thống · **Chưa kiểm chứng được** = kinh nghiệm riêng của người nói, chưa có nguồn chính thống. Không có ý nào Sai.
+
+| Ý trong video | Kết quả | Nguồn |
+|---|---|---|
+| HyperFrames là công cụ mã nguồn mở của HeyGen, dựng video bằng HTML/CSS cho AI | Đúng | [github.com/heygen-com/hyperframes](https://github.com/heygen-com/hyperframes) |
+| herk-edit-kit cắt khoảng lặng và câu vấp, cho người duyệt trước khi cắt | Đúng | [github.com/nateherkai/herk-edit-kit](https://github.com/nateherkai/herk-edit-kit) |
+| rea-video phân tích video mẫu theo từng cảnh | Đúng | [github.com/JuneYaooo/rea-video](https://github.com/JuneYaooo/rea-video) |
+| tegaki tạo hiệu ứng chữ viết tay | Đúng | [github.com/KurtGokhan/tegaki](https://github.com/KurtGokhan/tegaki) |
+| Hạn mức Claude tính theo phiên 5 tiếng và theo tuần | Đúng | [support.claude.com](https://support.claude.com/en/articles/11647753-how-do-usage-and-length-limits-work) |
+| Có gói 20 USD (Pro) và gói 100 USD (Max) mỗi tháng | Đúng. Giá niêm yết bằng USD, chưa gồm thuế; Max dùng gấp 5 lần Pro. Gói cao nhất nay đổi tên thành Ultra (200 USD) | [claude.com/pricing](https://claude.com/pricing), [Gói Max](https://support.claude.com/en/articles/11049741-what-is-the-max-plan), [Ultra](https://claude.com/changelog/ultra-plan) |
+| Video 2 phút tốn khoảng 1% hạn mức tuần; gói 20 USD đủ cho video dưới 3 phút | Chưa kiểm chứng được: phụ thuộc độ dài, số lần sửa, model đang chọn | — |
+| Tạo video bằng AI (Veo, Sora) qua API đắt gấp 10–50 lần | Chưa kiểm chứng được: ước tính của người nói | — |
+| Yêu cầu máy: Mac 16GB, Windows card đồ hoạ 8GB | Chưa kiểm chứng được: kinh nghiệm riêng, các công cụ không ghi yêu cầu này | — |

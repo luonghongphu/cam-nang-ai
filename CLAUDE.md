@@ -35,6 +35,11 @@ Thư viện học liệu cá nhân. Thêm/sửa bằng skill `skill/them-bookmar
 - Video bài giảng (`loai: video`, `thu-muc: Video bài giảng`): bài `### Vn.k.` với `bai-hoc` `cap: hl`, `nhan: Video <tên>`.
   Ảnh minh hoạ lưu trong `anh/` (jpg, rộng 960px, dưới 200KB), chèn `![mô tả](anh/ten.jpg)`; CSS đã co ảnh vừa khung.
   Thêm/tóm tắt video bằng skill `/tom-tat-video` (có script tự soát `kiem_tra.py`).
+- ```so-do``` (sơ đồ tự vẽ, hàm `mkSoDo` trong index.html): `kieu: luong|vong|hai-ben`, `tieu-de:`, `giua:`, các dòng
+  `- Tiêu đề | dòng phụ` (`*` đầu dòng = tô nổi bật); `hai-ben` dùng `trai:` / `phai:` + các dòng `- ý`. Tự xếp dọc khi khung < 480px.
+- `anh: anh/<bia>.jpg` trong `hoc-lieu-muc` = ảnh bìa trên thẻ thư viện (16:9, rộng 640px). Không có thì trang tự vẽ bìa theo loại.
+- `nguon: <tên nguồn>` trong `hoc-lieu-muc` (cùng `link:`) = dòng "Nguồn tóm tắt" có link ở đầu trang chi tiết (hàm `mkSrc`).
+- Mỗi bài học (`bai-hoc`) nên có ít nhất 1 khối `so-do`. Soát bằng `python3 ~/.claude/skills/tom-tat-video/scripts/kiem_tra.py <repo> --muc <id>`.
 - ```bookmark``` trong mục: `link:`, `nguon:`, `ngay-luu:`, `chu-de:`, `vi-sao:`, rồi các ý `- ...`.
 - ```bookmark-nhanh``` (khối rỗng, đặt trước `##` đầu tiên): form "+ Thêm học liệu" lưu vào localStorage (`camnang-bookmark-nhanh`).
 - Sửa trên trang (tên, mô tả, thư mục, chủ đề, ẩn, ghim, đã đọc, ghi chú) lưu ở localStorage `camnang-hoclieu-sua`;
