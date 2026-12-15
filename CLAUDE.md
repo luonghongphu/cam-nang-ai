@@ -32,6 +32,9 @@ Thư viện học liệu cá nhân. Thêm/sửa bằng skill `skill/them-bookmar
   Mọi thứ trước `##` đầu tiên nằm trong "Về trang này". Không đổi `id:` (tiến độ, ghim, ghi chú lưu theo id).
 - Bài học của buổi học: `bai-hoc` với `cap: hl`, `id:` bắt đầu `hl-`, có thêm `nhan:` (vd `nhan: Buổi học 10/12`).
   Trong một mục chỉ dùng `###` trở xuống.
+- Video bài giảng (`loai: video`, `thu-muc: Video bài giảng`): bài `### Vn.k.` với `bai-hoc` `cap: hl`, `nhan: Video <tên>`.
+  Ảnh minh hoạ lưu trong `anh/` (jpg, rộng 960px, dưới 200KB), chèn `![mô tả](anh/ten.jpg)`; CSS đã co ảnh vừa khung.
+  Thêm/tóm tắt video bằng skill `/tom-tat-video` (có script tự soát `kiem_tra.py`).
 - ```bookmark``` trong mục: `link:`, `nguon:`, `ngay-luu:`, `chu-de:`, `vi-sao:`, rồi các ý `- ...`.
 - ```bookmark-nhanh``` (khối rỗng, đặt trước `##` đầu tiên): form "+ Thêm học liệu" lưu vào localStorage (`camnang-bookmark-nhanh`).
 - Sửa trên trang (tên, mô tả, thư mục, chủ đề, ẩn, ghim, đã đọc, ghi chú) lưu ở localStorage `camnang-hoclieu-sua`;

@@ -1,6 +1,6 @@
 # Học liệu của Phú
 
-Cập nhật lần cuối: 13/12/2026
+Cập nhật lần cuối: 15/12/2026
 
 Đây là thư viện học liệu cá nhân. Mỗi thẻ là một mục:
 
@@ -449,3 +449,211 @@ vi-sao: Trang gốc cho các luật viết CLAUDE.md ở bài A.4.
 - Viết luật cụ thể, kiểm được, và rà để không có luật mâu thuẫn nhau.
 - CLAUDE.md chỉ là bối cảnh; việc bắt buộc phải xảy ra thì dùng hook.
 ```
+
+## Prompting 101 (Anthropic, video)
+
+```hoc-lieu-muc
+id: vd-prompting-101
+loai: video
+thu-muc: Video bài giảng
+tieu-de: Prompting 101: dựng một prompt tốt từ con số 0
+mo-ta: Hai kỹ sư Anthropic sửa dần một prompt đọc biên bản tai nạn xe, từ bản AI đoán sai thành tai nạn trượt tuyết tới bản trả lời chắc chắn, đúng khuôn. Học khung prompt 5 phần, thẻ XML, cách chống bịa và chốt định dạng đầu ra.
+ngay: 15/12/2026
+chu-de: Prompt, Chống bịa, XML
+link: https://www.youtube.com/watch?v=ysPbXH0LpIE
+```
+
+```bookmark
+link: https://www.youtube.com/watch?v=ysPbXH0LpIE
+nguon: Anthropic (YouTube, Code w/ Claude 05/2025, 25 phút) · video · chính thống
+ngay-luu: 15/12/2026
+chu-de: Prompt, Chống bịa, XML
+vi-sao: Xem cách người của Anthropic sửa prompt qua từng bản, áp được ngay cho prompt viết bài, phân tích số liệu SEO.
+- Prompt tốt có 5 phần theo thứ tự: vai trò và nhiệm vụ → nội dung cần xử lý → hướng dẫn từng bước → ví dụ → nhắc lại điều quan trọng.
+- Thông tin không đổi giữa các lần (mẫu biểu, quy chuẩn) nên đưa sẵn vào hướng dẫn nền để AI khỏi đoán.
+- Dùng thẻ kiểu XML để tách các phần, giúp AI biết đâu là dữ liệu, đâu là yêu cầu.
+- Chống bịa: cho phép AI nói "không chắc", bắt AI dẫn chứng từ dữ liệu, và chỉ định thứ tự đọc dữ liệu.
+- Chốt định dạng đầu ra (bọc kết quả trong một thẻ) để máy hoặc người lấy đúng phần cần dùng.
+```
+
+Video là một buổi hướng dẫn trên sân khấu: hai kỹ sư của Anthropic nhận bài toán **đọc biên bản tai nạn xe bằng tiếng Thuỵ Điển và một hình vẽ tay, rồi kết luận xe nào có lỗi**. Họ sửa prompt qua 5 bản, mỗi bản thêm một phần, và chạy thử ngay để xem AI trả lời khác đi thế nào.
+
+![Bài toán trong video: biên bản tai nạn có 17 ô đánh dấu và hình vẽ tay hiện trường](anh/p101-bai-toan-tai-nan.jpg)
+
+*Ảnh cắt từ video (phút 01:50): bên trái là biên bản 17 ô đánh dấu, bên phải là hình vẽ tay vụ va chạm.*
+
+| Bản | Thêm gì vào prompt | AI trả lời ra sao |
+|---|---|---|
+| 1 | Chỉ một câu: "xem biên bản, cho biết chuyện gì xảy ra" | Đoán nhầm thành **tai nạn trượt tuyết** (phút 02:40) |
+| 2 | Vai trò, bối cảnh (xe hơi, biên bản tiếng Thuỵ Điển), giọng chắc chắn, không chắc thì đừng kết luận | Hiểu đúng là tai nạn xe, nhưng chưa dám kết luận ai có lỗi |
+| 3 | Mô tả sẵn mẫu biểu: 2 cột cho 2 xe, ý nghĩa 17 dòng, người điền có thể khoanh hay gạch thay vì đánh dấu X | Đọc nhanh hơn, **kết luận xe B có lỗi** |
+| 4 | Hướng dẫn từng bước: đọc biên bản trước, rồi mới xem hình vẽ | Lập luận chặt hơn, liệt kê từng ô |
+| 5 | Nhắc lại điều quan trọng + bọc kết luận trong một thẻ riêng | Gọn, đúng khuôn, máy lấy kết quả được ngay |
+
+### V1.1. Khung prompt 5 phần và "đưa sẵn điều không đổi"
+
+```bai-hoc
+id: hl-p101-khung-prompt
+cap: hl
+nhan: Video Prompting 101
+thoi-gian: 7 phút
+nho: Prompt giao việc nên đi theo thứ tự **vai trò & nhiệm vụ → nội dung → hướng dẫn từng bước → ví dụ → nhắc lại điều quan trọng**. Thứ gì **không đổi giữa các lần** (mẫu biểu, quy chuẩn) thì đưa sẵn vào hướng dẫn nền, AI sẽ đọc đúng và bớt đoán.
+```
+
+**Vì sao bản đầu sai?** Prompt chỉ có một câu, AI không biết mình đang ở bối cảnh nào nên phải đoán. Hai kỹ sư nhấn mạnh viết prompt là việc **thử, xem kết quả, sửa** (phút 03:10): mỗi lần AI sai là một gợi ý để thêm thông tin vào prompt.
+
+Khung họ khuyên dùng khi muốn AI làm trúng ngay trong một lần gửi (phút 04:24):
+
+![Slide khung prompt 5 phần trong video](anh/p101-khung-prompt.jpg)
+
+*Ảnh cắt từ video (phút 05:05): năm phần của một prompt.*
+
+| # | Phần | Ví dụ khi nhờ AI viết bài chuẩn SEO |
+|---|---|---|
+| 1 | Vai trò và nhiệm vụ, 1–2 câu | "Bạn là biên tập viên SEO, viết bài cho trang dịch vụ X" |
+| 2 | Nội dung cần xử lý (thay đổi mỗi lần) | Outline, từ khoá chính, bài đối thủ |
+| 3 | Hướng dẫn chi tiết, từng bước | Đọc outline → viết H2 → chèn từ khoá → soát độ dài |
+| 4 | Ví dụ (không bắt buộc) | Một đoạn mở bài mẫu đã được khách duyệt |
+| 5 | Nhắc lại điều quan trọng nhất | "Không bịa số liệu, giữ đúng giọng văn của thương hiệu" |
+
+*Cột ví dụ là của người tóm tắt, không có trong video.*
+
+**Đưa sẵn điều không đổi.** Mẫu biểu tai nạn lần nào cũng giống nhau, chỉ cách điền là khác. Nên họ viết sẵn mô tả mẫu biểu vào **system prompt** (hướng dẫn nền AI đọc trước mọi câu hỏi). Kết quả: AI bớt tốn công đoán mẫu biểu là gì và đọc chuẩn hơn (phút 08:47). Họ cũng gợi ý phần cố định này hợp để dùng **prompt caching** (lưu đệm phần prompt lặp lại, gửi lại đỡ tốn chi phí).
+
+Áp vào việc SEO: quy chuẩn viết bài của công ty, bộ tiêu chí chấm điểm, cấu trúc file báo cáo… là "thứ không đổi", nên để trong hướng dẫn của Project hoặc skill, không dán lại mỗi lần.
+
+```thu-ngay
+Lấy một prompt bạn đang dùng (viết bài, viết meta, phân tích số liệu) và cho AI sắp lại theo khung 5 phần.
+---
+Đây là prompt mình đang dùng: [dán prompt]. Hãy sắp lại theo 5 phần: (1) vai trò và nhiệm vụ, (2) nội dung cần xử lý, (3) hướng dẫn từng bước, (4) ví dụ, (5) nhắc lại điều quan trọng nhất. Phần nào mình còn thiếu thì ghi [CẦN BỔ SUNG: …] chứ đừng tự bịa. Cuối cùng chỉ ra phần nào không đổi giữa các lần dùng để mình đưa vào hướng dẫn nền của Project.
+```
+
+```trac-nghiem
+? Bạn nhờ AI phân tích báo cáo Search Console mỗi tuần, lần nào cũng dán lại giải thích các cột Clicks, Impressions, CTR, Position. Nên làm gì?
+- Viết prompt dài hơn mỗi lần
++ Đưa phần giải thích các cột vào hướng dẫn nền của Project, mỗi tuần chỉ dán số liệu mới
+- Đổi sang model mạnh hơn
+> Giải thích các cột không đổi giữa các tuần, giống mẫu biểu tai nạn trong video. Để sẵn trong hướng dẫn nền giúp AI đọc đúng và bạn khỏi dán lại.
+
+? Trong video, bản prompt đầu tiên làm AI đoán nhầm thành tai nạn trượt tuyết. Nguyên nhân chính là gì?
++ Prompt không cho AI biết bối cảnh (tai nạn xe, biên bản bảo hiểm)
+- Model chưa đủ mạnh để đọc tiếng Thuỵ Điển
+- Ảnh tải lên bị mờ
+> AI chỉ dựa vào những gì được đưa. Thêm vai trò và bối cảnh ở bản 2 là AI hiểu đúng ngay.
+```
+
+### V1.2. Thẻ XML, ví dụ mẫu và ba cách chặn AI bịa
+
+```bai-hoc
+id: hl-p101-xml-chong-bia
+cap: hl
+nhan: Video Prompting 101
+thoi-gian: 8 phút
+nho: Dùng **thẻ kiểu XML** (vd `<du_lieu>…</du_lieu>`) để tách các phần trong prompt. Chặn bịa bằng 3 cách: **cho phép nói "không chắc"**, **bắt dẫn chứng từ dữ liệu**, và **chỉ định thứ tự đọc** (đọc phần rõ ràng trước, phần mơ hồ sau).
+```
+
+**Thẻ XML là gì?** Là cặp nhãn mở/đóng bọc quanh một phần nội dung, ví dụ `<outline>…</outline>`. Giống tiêu đề mục giúp người đọc dễ theo dõi, thẻ giúp AI biết đâu là dữ liệu, đâu là yêu cầu, và nhắc lại được phần đó ở chỗ khác trong prompt (phút 09:41). Markdown cũng dùng được, nhưng thẻ XML có ưu điểm là ghi rõ bên trong chứa gì.
+
+![Slide cách sắp xếp thông tin trong prompt bằng thẻ XML](anh/p101-the-xml.jpg)
+
+*Ảnh cắt từ video (phút 09:50): dùng thẻ XML để tách các phần của prompt.*
+
+**Ví dụ mẫu (few-shot).** Với ca khó mà người có kinh nghiệm xử lý đúng còn AI hay sai, hãy đưa ca đó kèm cách giải thích vào prompt làm ví dụ (phút 13:11). Mỗi lần AI sai một kiểu mới, thêm một ví dụ cho kiểu đó. Trong thực tế có thể cần hàng chục ví dụ.
+
+**Ba cách chặn AI bịa** được đưa vào phần nhắc cuối prompt (phút 16:06):
+
+| Cách | Trong video | Áp vào việc SEO |
+|---|---|---|
+| Cho phép nói "không chắc" | Hình vẽ khó hiểu thì nói là không đọc được, đừng đoán | "Không có số liệu thì ghi 'chưa có số liệu', đừng ước lượng" |
+| Bắt dẫn chứng | Kết luận gì cũng phải chỉ ra ô nào trong biên bản đã được đánh dấu | "Mỗi nhận định phải ghi rõ lấy từ cột nào, dòng nào của báo cáo" |
+| Chỉ định thứ tự đọc | Đọc biên bản (rõ ràng) trước, rồi mới xem hình vẽ (mơ hồ) | Đọc số liệu GSC trước, rồi mới đọc ghi chú của khách để giải thích |
+
+Thứ tự đọc là phát hiện quan trọng nhất của nhóm làm demo (phút 17:20): người thật cũng không nhìn hình vẽ trước, vì hình vẽ chỉ có nghĩa khi đã biết đây là vụ tai nạn xe nào. Một tác dụng phụ: khi được dặn "soát kỹ từng ô", AI liệt kê đủ cả 17 ô. Nếu không cần dài vậy thì phải sửa lại lời dặn.
+
+```thu-ngay
+Thêm phần chống bịa vào một prompt phân tích số liệu bạn đang dùng.
+---
+Mình sẽ dán dữ liệu trong thẻ <du_lieu></du_lieu>. Hãy làm theo thứ tự: (1) đọc bảng số liệu trước, liệt kê các con số chính; (2) sau đó mới đọc ghi chú trong thẻ <ghi_chu></ghi_chu> để giải thích. Mỗi nhận định phải ghi rõ lấy từ dòng/cột nào. Chỗ nào dữ liệu không đủ thì ghi "chưa đủ dữ liệu để kết luận", không ước lượng.
+<du_lieu>[dán số liệu]</du_lieu>
+<ghi_chu>[dán ghi chú]</ghi_chu>
+```
+
+```trac-nghiem
+? AI viết báo cáo traffic và tự thêm câu "traffic giảm do Google cập nhật thuật toán" dù dữ liệu không nói vậy. Dòng nào nên thêm vào prompt?
+- "Hãy viết báo cáo thật chuyên nghiệp"
++ "Mỗi nguyên nhân phải chỉ ra số liệu chứng minh; không có thì ghi 'chưa rõ nguyên nhân'"
+- "Hãy suy nghĩ thật kỹ"
+> Bắt dẫn chứng và cho phép nói "chưa rõ" là hai cách chặn bịa được dùng trong video.
+
+? Trong video, vì sao họ dặn AI đọc biên bản trước rồi mới xem hình vẽ?
+- Vì biên bản ngắn hơn
++ Vì hình vẽ mơ hồ, chỉ hiểu đúng khi đã biết bối cảnh từ biên bản
+- Vì AI không đọc được hình vẽ
+> Đọc phần rõ ràng trước tạo bối cảnh để hiểu phần mơ hồ, giống cách một người thẩm định sẽ làm.
+```
+
+### V1.3. Chốt định dạng đầu ra (và 2 mẹo đã cũ)
+
+```bai-hoc
+id: hl-p101-dinh-dang
+cap: hl
+nhan: Video Prompting 101
+thoi-gian: 6 phút
+nho: Muốn dùng kết quả cho bước sau (đưa vào bảng, vào phần mềm), hãy **bọc phần kết luận trong một thẻ riêng**, ví dụ `<ket_luan>…</ket_luan>`. Mẹo "viết sẵn chữ đầu câu trả lời" (prefill) trong video **không còn dùng được trên các model Claude mới**.
+```
+
+**Định dạng đầu ra.** Người làm dữ liệu chỉ cần phần kết luận để lưu vào cơ sở dữ liệu, không cần phần lập luận. Bản cuối của prompt dặn AI bọc kết luận trong một thẻ riêng; phần lập luận vẫn giữ để AI suy nghĩ đủ bước, nhưng phần mềm chỉ lấy phần trong thẻ (phút 20:11).
+
+![Phần hướng dẫn quan trọng ở cuối prompt, có dòng dặn bọc kết luận trong thẻ final_verdict](anh/p101-dinh-dang-ket-qua.jpg)
+
+*Ảnh cắt từ video (phút 21:20): phần "Important guidelines" ở cuối prompt, dòng cuối dặn bọc kết luận trong thẻ riêng.*
+
+Áp vào việc SEO: khi nhờ AI viết meta description cho 50 URL, dặn "mỗi URL trả về đúng một dòng trong thẻ `<meta>`" để dán thẳng vào Google Sheet, khỏi phải lọc lời dẫn.
+
+**Hai mẹo trong video đã cũ** (video quay tháng 5/2025, xem bảng kiểm chứng):
+
+- **Prefill** (viết sẵn chữ mở đầu câu trả lời cho AI, phút 22:15): các model Claude từ đời 4.6 trở đi báo lỗi khi gửi kiểu này qua API. Thay bằng *structured outputs* (tính năng ép kết quả đúng khuôn) hoặc dặn rõ trong prompt.
+- **Extended thinking** (cho AI thời gian suy nghĩ trước khi trả lời, phút 23:23): ý chính vẫn đúng — đọc phần suy nghĩ của AI để biết nó hiểu sai ở đâu rồi sửa prompt. Nhưng từ đời 4.6, Claude chuyển sang *adaptive thinking*: AI tự quyết nghĩ nhiều hay ít, mình chỉnh bằng mức *effort* (độ chịu khó) thay vì đặt số token.
+
+```thu-ngay
+Thử chốt định dạng đầu ra cho việc viết meta description hàng loạt.
+---
+Viết meta description cho các URL dưới đây, mỗi cái 145–160 ký tự, có từ khoá chính. Được phép suy nghĩ trước, nhưng với mỗi URL hãy trả kết quả cuối cùng trong thẻ <meta url="…">…</meta>, mỗi thẻ một dòng, để mình chép thẳng vào Google Sheet.
+[dán danh sách URL + từ khoá chính]
+```
+
+```trac-nghiem
+? Bạn cần AI chấm 100 bài viết và chỉ muốn lấy điểm số để dán vào Sheet. Cách nào ổn nhất theo video?
+- Dặn AI "trả lời ngắn thôi"
++ Cho AI lập luận thoải mái nhưng bọc điểm số cuối cùng trong một thẻ riêng như <diem>…</diem>
+- Cấm AI giải thích để đỡ tốn chữ
+> Phần lập luận giúp AI chấm chuẩn hơn; thẻ riêng giúp bạn lấy đúng con số. Video dùng đúng cách này với thẻ kết luận.
+
+? Mẹo nào trong video không nên áp dụng nguyên xi với các model Claude mới?
+- Bọc dữ liệu bằng thẻ XML
++ Prefill: viết sẵn chữ mở đầu câu trả lời của AI
+- Cho phép AI nói "không chắc"
+> Theo tài liệu Anthropic, gửi prefill tới các model từ đời 4.6 trở đi sẽ bị báo lỗi; nên dùng structured outputs hoặc dặn trong prompt.
+```
+
+```the-on
+Prompt engineering | Cách viết và sắp xếp yêu cầu để AI làm đúng việc mình muốn, làm qua nhiều vòng thử và sửa
+System prompt | Hướng dẫn nền AI đọc trước mọi câu hỏi; hợp để chứa thứ không đổi như quy chuẩn, mẫu biểu
+Thẻ XML | Cặp nhãn mở/đóng như <du_lieu>…</du_lieu> để tách các phần trong prompt
+Few-shot | Đưa vài ví dụ mẫu (đầu vào + cách xử lý đúng) để AI học theo
+Prefill | Viết sẵn chữ mở đầu câu trả lời cho AI; không còn dùng được trên model Claude mới
+Prompt caching | Lưu đệm phần prompt lặp lại để gửi lại nhanh hơn, rẻ hơn
+```
+
+### V1.4. Kiểm chứng các ý trong video
+
+Ngày kiểm: 15/12/2026. **Đúng** = khớp nguồn chính thống · **Đã cũ** = từng đúng nhưng nay đã đổi · **Chưa kiểm chứng được** = kinh nghiệm riêng, chưa có nguồn chính thống. Không có ý nào Sai.
+
+| Ý trong video | Kết quả | Nguồn |
+|---|---|---|
+| Thẻ XML giúp Claude hiểu cấu trúc prompt | Đúng | [Tài liệu Anthropic: dùng thẻ XML](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/use-xml-tags) |
+| Đưa ví dụ mẫu, cho AI nói "không biết" để giảm bịa | Đúng | [Prompting best practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices) |
+| Prefill để ép định dạng đầu ra | Đã cũ: model từ đời 4.6 báo lỗi khi prefill, nên dùng structured outputs | [Migration guide](https://platform.claude.com/docs/en/about-claude/models/migration-guide), [Increase output consistency](https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/increase-consistency) |
+| Extended thinking trên Claude 3.7 và Claude 4 | Đã cũ: từ đời 4.6 chuyển sang *adaptive thinking* (AI tự quyết nghĩ bao nhiêu, chỉnh bằng mức *effort*); từ đời 4.7 không còn đặt số token cho phần suy nghĩ | [Adaptive thinking](https://platform.claude.com/docs/en/build-with-claude/adaptive-thinking), [What's new in Claude 4.6](https://platform.claude.com/docs/en/about-claude/models/whats-new-claude-4-6) |
+| Phần prompt cố định hợp với prompt caching | Đúng | [Prompt caching](https://platform.claude.com/docs/en/build-with-claude/prompt-caching) |
+| Đọc dữ liệu rõ ràng trước, phần mơ hồ sau thì kết luận chuẩn hơn | Chưa kiểm chứng được: kinh nghiệm từ một demo, chưa thấy tài liệu chính thức nói riêng | — |
